@@ -17,7 +17,6 @@
     padding: 0;
     width: 100%;
     height: 100%;
-    min-height: 100vh;
     overflow: hidden;
     background: #3bb6f6;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -26,8 +25,8 @@
     position: fixed;
     top: 0;
     left: 0;
-    width: 100vw;
-    height: 100vh;
+    width: 100%;
+    height: 100%;
     display: block;
     z-index: 1;
     touch-action: none;
@@ -43,13 +42,10 @@
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
-    padding: max(32px, env(safe-area-inset-top)) 20px max(42px, env(safe-area-inset-bottom));
-    background: radial-gradient(circle at 50% 50%, rgba(14, 38, 74, 0.14) 0%, rgba(11, 29, 60, 0.56) 100%);
-    pointer-events: auto;
-    touch-action: manipulation;
+    padding: 36px 20px 44px;
+    background: radial-gradient(circle at 50% 50%, rgba(14, 38, 74, 0.12) 0%, rgba(11, 29, 60, 0.52) 100%);
   }
-  body.game-started #splash,
-  #splash:target {
+  #splash.hidden {
     display: none !important;
   }
   .hero-header {
@@ -57,11 +53,10 @@
     flex-direction: column;
     align-items: center;
     text-align: center;
-    margin-top: 2vh;
   }
   .season-pill {
     display: inline-block;
-    background: rgba(17, 29, 54, 0.85);
+    background: rgba(17, 29, 54, 0.88);
     color: #7ee8fa;
     border: 2.5px solid #35d0ff;
     border-radius: 999px;
@@ -69,9 +64,7 @@
     font-size: 12px;
     font-weight: 900;
     letter-spacing: 1.5px;
-    text-transform: uppercase;
     margin-bottom: 12px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
   }
   .game-logo {
     display: flex;
@@ -84,9 +77,7 @@
     font-weight: 900;
     letter-spacing: 2px;
     color: #ffffff;
-    -webkit-text-stroke: 3px #182238;
-    paint-order: stroke fill;
-    text-shadow: 0 5px 0 #182238, 0 10px 20px rgba(0, 0, 0, 0.35);
+    text-shadow: 0 4px 0 #182238, 0 8px 18px rgba(0, 0, 0, 0.45);
   }
   .logo-top span {
     color: #54e8ff;
@@ -97,18 +88,9 @@
     font-size: clamp(58px, 16vw, 84px);
     font-weight: 900;
     letter-spacing: 3px;
-    background: linear-gradient(180deg, #fff36b 0%, #ffb703 52%, #fb6500 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    -webkit-text-stroke: 4px #182238;
-    paint-order: stroke fill;
-    filter: drop-shadow(0 7px 0 #182238) drop-shadow(0 14px 24px rgba(0, 0, 0, 0.4));
-    margin-top: 2px;
-  }
-  .hero-center-spacer {
-    flex: 1;
-    width: 100%;
-    pointer-events: none;
+    color: #ffb703;
+    text-shadow: 0 6px 0 #182238, 0 12px 24px rgba(0, 0, 0, 0.45);
+    margin-top: 4px;
   }
   .hero-footer {
     width: min(340px, 86vw);
@@ -117,18 +99,8 @@
     align-items: center;
     gap: 14px;
   }
-  @keyframes pulsePlay {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.045); }
-  }
-  .play-link-btn {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
+  .play-btn {
     width: 100%;
-    text-decoration: none;
     border: 4px solid #152218;
     border-radius: 26px;
     background: linear-gradient(180deg, #8ef538 0%, #4ec916 55%, #2e9908 100%);
@@ -138,32 +110,19 @@
     letter-spacing: 1px;
     padding: 18px 28px;
     cursor: pointer;
-    -webkit-text-stroke: 2px #152218;
-    paint-order: stroke fill;
     text-shadow: 0 3px 0 #152218;
-    box-shadow:
-      inset 0 4px 0 rgba(255, 255, 255, 0.55),
-      0 8px 0 #152218,
-      0 16px 28px rgba(0, 0, 0, 0.38);
-    animation: pulsePlay 1.8s ease-in-out infinite;
-    touch-action: manipulation;
+    box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.55), 0 8px 0 #152218, 0 16px 28px rgba(0, 0, 0, 0.38);
   }
-  .play-link-btn:active {
-    animation: none;
+  .play-btn:active {
     transform: translateY(6px);
-    box-shadow:
-      inset 0 2px 0 rgba(255, 255, 255, 0.4),
-      0 2px 0 #152218,
-      0 6px 12px rgba(0, 0, 0, 0.3);
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.4), 0 2px 0 #152218;
   }
   .hero-hint {
     margin: 0;
     color: #ffffff;
     font-size: 13px;
     font-weight: 800;
-    letter-spacing: 0.4px;
-    text-shadow: 0 2px 4px rgba(10, 22, 46, 0.85);
-    background: rgba(14, 28, 56, 0.55);
+    background: rgba(14, 28, 56, 0.65);
     padding: 6px 14px;
     border-radius: 999px;
     border: 1.5px solid rgba(255, 255, 255, 0.25);
@@ -180,7 +139,6 @@
     justify-content: center;
     padding: 20px;
     background: rgba(14, 20, 36, 0.62);
-    touch-action: manipulation;
   }
   #levelCompleteModal.active {
     display: flex;
@@ -218,11 +176,6 @@
     cursor: pointer;
     text-shadow: 0 2px 0 #1b2234;
     box-shadow: 0 6px 0 #1b2234;
-    touch-action: manipulation;
-  }
-  #nextLevelBtn:active {
-    transform: translateY(4px);
-    box-shadow: 0 2px 0 #1b2234;
   }
 </style>
 </head>
@@ -237,11 +190,8 @@
       <div class="logo-bottom">HOLE</div>
     </div>
   </div>
-
-  <div class="hero-center-spacer"></div>
-
   <div class="hero-footer">
-    <a id="playBtn" class="play-link-btn" href="#oyun-basladi" role="button">OYNA ▶</a>
+    <button id="playBtn" class="play-btn" type="button">OYNA ▶</button>
     <p class="hero-hint">Parmağını kaydır • Deliği büyüt • Hedefi yut</p>
   </div>
 </div>
@@ -259,7 +209,7 @@
   "use strict";
 
   const canvas = document.getElementById("gameCanvas");
-  const ctx = canvas.getContext("2d", { alpha: false });
+  const ctx = canvas.getContext("2d");
   const splashEl = document.getElementById("splash");
   const playBtn = document.getElementById("playBtn");
   const completeModal = document.getElementById("levelCompleteModal");
@@ -267,7 +217,6 @@
   const completeDesc = document.getElementById("completeDesc");
   const nextLevelBtn = document.getElementById("nextLevelBtn");
 
-  // --- Web Audio API Ses ve Müzik Motoru ---
   let audioCtx = null;
   let soundMuted = false;
   let bgmTimer = null;
@@ -277,48 +226,46 @@
 
   function ensureAudio() {
     if (soundMuted) return null;
-    if (!audioCtx) {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (AC) audioCtx = new AC();
-    }
-    if (audioCtx && audioCtx.state === "suspended") {
-      audioCtx.resume().catch(() => {});
-    }
+    try {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    } catch (e) {}
     return audioCtx;
   }
 
   function playNote(freq, duration, type, volume, delay, slideToFreq) {
     const ac = ensureAudio();
     if (!ac || soundMuted) return;
-    const now = ac.currentTime + (delay || 0);
-    const osc = ac.createOscillator();
-    const gain = ac.createGain();
-    osc.type = type || "sine";
-    osc.frequency.setValueAtTime(freq, now);
-    if (slideToFreq) {
-      osc.frequency.exponentialRampToValueAtTime(Math.max(20, slideToFreq), now + duration);
-    }
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.linearRampToValueAtTime(volume || 0.12, now + 0.015);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-    osc.connect(gain);
-    gain.connect(ac.destination);
-    osc.start(now);
-    osc.stop(now + duration + 0.02);
+    try {
+      const now = ac.currentTime + (delay || 0);
+      const osc = ac.createOscillator();
+      const gain = ac.createGain();
+      osc.type = type || "sine";
+      osc.frequency.setValueAtTime(freq, now);
+      if (slideToFreq) {
+        osc.frequency.exponentialRampToValueAtTime(Math.max(20, slideToFreq), now + duration);
+      }
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(volume || 0.12, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(gain);
+      gain.connect(ac.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    } catch (e) {}
   }
 
   function playSwallowSound() {
     if (soundMuted) return;
     const now = performance.now();
-    if (now - lastSwallowTime < 550) {
-      comboPitchStep = Math.min(10, comboPitchStep + 1);
-    } else {
-      comboPitchStep = 0;
-    }
+    comboPitchStep = (now - lastSwallowTime < 550) ? Math.min(10, comboPitchStep + 1) : 0;
     lastSwallowTime = now;
-
-    const semitoneRatio = Math.pow(2, comboPitchStep / 12);
-    const baseFreq = 260 * semitoneRatio;
+    const baseFreq = 260 * Math.pow(2, comboPitchStep / 12);
     playNote(baseFreq * 1.4, 0.11, "triangle", 0.16, 0, baseFreq * 0.55);
     playNote(baseFreq * 2.0, 0.08, "sine", 0.09, 0.02, baseFreq * 2.4);
   }
@@ -345,401 +292,4 @@
     }
   }
 
-  const BGM_LEAD = [
-    523.25, 0, 659.25, 587.33, 523.25, 0, 392.00, 0,
-    440.00, 0, 523.25, 659.25, 587.33, 0, 493.88, 0,
-    523.25, 0, 659.25, 783.99, 659.25, 0, 523.25, 0,
-    587.33, 493.88, 392.00, 493.88, 523.25, 0, 0, 0
-  ];
-  const BGM_BASS = [
-    130.81, 0, 196.00, 0, 130.81, 0, 196.00, 0,
-    174.61, 0, 220.00, 0, 196.00, 0, 246.94, 0,
-    130.81, 0, 196.00, 0, 164.81, 0, 196.00, 0,
-    196.00, 0, 246.94, 0, 130.81, 0, 196.00, 0
-  ];
-
-  function startBgm() {
-    if (bgmTimer) return;
-    ensureAudio();
-    bgmTimer = setInterval(function () {
-      if (soundMuted || gameState !== "PLAYING") return;
-      const idx = bgmStep % BGM_LEAD.length;
-      const leadFreq = BGM_LEAD[idx];
-      const bassFreq = BGM_BASS[idx];
-      if (leadFreq > 0) {
-        playNote(leadFreq, 0.16, "triangle", 0.055, 0);
-      }
-      if (bassFreq > 0) {
-        playNote(bassFreq, 0.19, "sine", 0.07, 0);
-      }
-      bgmStep += 1;
-    }, 185);
-  }
-
-  function stopBgm() {
-    if (bgmTimer) {
-      clearInterval(bgmTimer);
-      bgmTimer = null;
-    }
-  }
-
-  function toggleSound() {
-    soundMuted = !soundMuted;
-    if (!soundMuted) {
-      ensureAudio();
-      if (gameState === "PLAYING") startBgm();
-    }
-  }
-
-  function drawRoundRectPath(c, x, y, w, h, r) {
-    const rad = Math.max(0, Math.min(r, w * 0.5, h * 0.5));
-    c.beginPath();
-    if (typeof c.roundRect === "function") {
-      c.roundRect(x, y, w, h, rad);
-      return;
-    }
-    c.moveTo(x + rad, y);
-    c.lineTo(x + w - rad, y);
-    c.quadraticCurveTo(x + w, y, x + w, y + rad);
-    c.lineTo(x + w, y + h - rad);
-    c.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
-    c.lineTo(x + rad, y + h);
-    c.quadraticCurveTo(x, y + h, x, y + h - rad);
-    c.lineTo(x, y + rad);
-    c.quadraticCurveTo(x, y, x + rad, y);
-    c.closePath();
-  }
-
-  const TOTAL_LEVELS = 20;
-  const ARENA_SIZE = 2400;
-  const HALF_ARENA = ARENA_SIZE / 2;
-  const TILE_SIZE = 80;
-
-  const FRUIT_TYPES = {
-    kiwi:   { name: "Kivi",     radius: 23, height: 14 },
-    roll:   { name: "Rulo",     radius: 24, height: 22 },
-    apple:  { name: "Elma",     radius: 26, height: 26 },
-    banana: { name: "Muz",      radius: 30, height: 22 },
-    orange: { name: "Portakal", radius: 32, height: 30 },
-    melon:  { name: "Karpuz",   radius: 42, height: 36 }
-  };
-
-  let viewW = 390;
-  let viewH = 844;
-  let dpr = 1;
-
-  let gameState = "SPLASH";
-  let currentLevel = 1;
-  let timeLeft = 194;
-  let totalTarget = 42;
-  let eatenCount = 0;
-
-  let hole = {
-    x: 0,
-    y: 120,
-    vx: 0,
-    vy: 0,
-    radius: 72,
-    sizeLevel: 1,
-    xp: 0,
-    xpToNext: 8,
-    boostTimer: 0
-  };
-
-  let cupcakes = 3;
-  let fruits = [];
-  let popups = [];
-  let targets = { kiwi: 35, roll: 7 };
-  let targetOrder = ["kiwi", "roll"];
-
-  // Kapak ekranındaki canlı çekim gösterisi için dekoratif meyveler
-  const splashOrbitFruits = [
-    { type: "apple",  angle: 0.2,  dist: 155, speed: 0.85, phase: 0.0 },
-    { type: "kiwi",   angle: 1.3,  dist: 140, speed: 1.05, phase: 0.35 },
-    { type: "banana", angle: 2.3,  dist: 170, speed: 0.78, phase: 0.65 },
-    { type: "orange", angle: 3.4,  dist: 148, speed: 0.95, phase: 0.15 },
-    { type: "melon",  angle: 4.5,  dist: 178, speed: 0.72, phase: 0.5 },
-    { type: "roll",   angle: 5.4,  dist: 138, speed: 1.10, phase: 0.8 }
-  ];
-
-  const keys = Object.create(null);
-  let movePointerId = null;
-  let joystick = { active: false, originX: 0, originY: 0, curX: 0, curY: 0 };
-  let lastFrameTime = performance.now();
-  let rafId = null;
-
-  let hudButtons = {
-    cupcake: { x: 54, y: 780, r: 35 },
-    pause: { x: 346, y: 780, r: 28 },
-    sound: { x: 346, y: 40, r: 22 }
-  };
-
-  function resizeCanvas() {
-    const rect = canvas.getBoundingClientRect();
-    const rawW = rect.width || window.innerWidth || (document.documentElement && document.documentElement.clientWidth) || 390;
-    const rawH = rect.height || window.innerHeight || (document.documentElement && document.documentElement.clientHeight) || 844;
-    viewW = Math.max(320, Math.round(rawW));
-    viewH = Math.max(480, Math.round(rawH));
-    dpr = Math.min(2, window.devicePixelRatio || 1);
-    canvas.width = Math.round(viewW * dpr);
-    canvas.height = Math.round(viewH * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    const safeTop = Math.max(14, (window.visualViewport ? window.visualViewport.offsetTop : 0) + 14);
-    const vvOffset = window.visualViewport ? Math.max(0, window.innerHeight - window.visualViewport.height) : 0;
-    const bottomY = viewH - Math.max(46, vvOffset + 46);
-    hudButtons.cupcake = { x: 54, y: bottomY, r: 35 };
-    hudButtons.pause = { x: viewW - 44, y: bottomY, r: 28 };
-    hudButtons.sound = { x: viewW - 36, y: safeTop + 22, r: 22 };
-  }
-
-  function buildLevel(levelNum) {
-    currentLevel = Math.max(1, Math.min(TOTAL_LEVELS, levelNum));
-    fruits = [];
-    popups = [];
-
-    hole.x = 0;
-    hole.y = 140;
-    hole.vx = 0;
-    hole.vy = 0;
-    hole.sizeLevel = 1 + Math.floor((currentLevel - 1) / 5);
-    hole.radius = 70 + (hole.sizeLevel - 1) * 14;
-    hole.xp = 0;
-    hole.xpToNext = 7 + currentLevel * 2;
-    hole.boostTimer = 0;
-
-    timeLeft = Math.max(75, 205 - (currentLevel - 1) * 6);
-
-    const primaryType = currentLevel === 1 ? "kiwi" : (currentLevel % 2 === 0 ? "apple" : "kiwi");
-    const secondaryType = currentLevel === 1 ? "roll" : (currentLevel % 3 === 0 ? "orange" : "banana");
-
-    const primaryGoal = 28 + currentLevel * 7;
-    const secondaryGoal = 6 + currentLevel * 2;
-    targets = {
-      [primaryType]: primaryGoal,
-      [secondaryType]: secondaryGoal
-    };
-    targetOrder = [primaryType, secondaryType];
-    totalTarget = primaryGoal + secondaryGoal;
-    eatenCount = 0;
-
-    const addTower = (cx, cy, type, tiers) => {
-      const def = FRUIT_TYPES[type];
-      for (let t = 0; t < tiers; t++) {
-        fruits.push({
-          id: fruits.length + 1,
-          type: type,
-          x: cx + (t % 2 === 0 ? 0 : 1.5),
-          y: cy,
-          z: t * (def.height * 0.72),
-          rot: ((cx * 0.03 + cy * 0.02 + t * 0.7) % (Math.PI * 2)),
-          tilt: 0,
-          tiltDirX: 0,
-          tiltDirY: 0,
-          state: "IDLE",
-          fallProgress: 0,
-          scale: 1
-        });
-      }
-    };
-
-    for (let i = 0; i < primaryGoal + 10; i++) {
-      const angle = i * 2.39996;
-      const dist = 150 + Math.sqrt(i) * 120;
-      const tx = Math.max(-HALF_ARENA + 120, Math.min(HALF_ARENA - 120, Math.cos(angle) * dist));
-      const ty = Math.max(-HALF_ARENA + 120, Math.min(HALF_ARENA - 120, Math.sin(angle) * dist - 140));
-      addTower(tx, ty, primaryType, i % 4 === 0 ? 3 : 1);
-    }
-
-    for (let j = 0; j < secondaryGoal + 6; j++) {
-      const ang = (j / Math.max(1, secondaryGoal + 6)) * Math.PI * 2 + 0.5;
-      const rad = 320 + (j % 3) * 200;
-      const tx = Math.cos(ang) * rad;
-      const ty = Math.sin(ang) * rad - 80;
-      addTower(tx, ty, secondaryType, j % 3 === 0 ? 3 : 2);
-    }
-
-    const extraTypes = ["apple", "orange", "melon"];
-    const extraCount = 16 + currentLevel * 2;
-    for (let k = 0; k < extraCount; k++) {
-      const exType = extraTypes[k % extraTypes.length];
-      const ang = k * 1.15;
-      const dist = 450 + (k % 5) * 165;
-      const x = Math.cos(ang) * dist;
-      const y = Math.sin(ang) * dist;
-      if (Math.hypot(x - hole.x, y - hole.y) > 210) {
-        addTower(x, y, exType, exType === "melon" ? 2 : 3);
-      }
-    }
-  }
-
-  function startGame(levelToStart) {
-    document.body.classList.add("game-started");
-    gameState = "PLAYING";
-    movePointerId = null;
-    joystick.active = false;
-    if (completeModal) {
-      completeModal.classList.remove("active");
-    }
-    if (splashEl) {
-      splashEl.style.display = "none";
-    }
-    ensureAudio();
-    startBgm();
-    buildLevel(levelToStart || currentLevel || 1);
-    resizeCanvas();
-    lastFrameTime = performance.now();
-    render();
-    if (!rafId) {
-      rafId = requestAnimationFrame(loop);
-    }
-  }
-
-  function openLevelComplete() {
-    gameState = "LEVEL_COMPLETE";
-    playLevelWinSound();
-    const nextNum = currentLevel < TOTAL_LEVELS ? currentLevel + 1 : 1;
-    completeTitle.textContent = "BÖLÜM " + currentLevel + " TAMAMLANDI!";
-    completeDesc.textContent = currentLevel < TOTAL_LEVELS
-      ? "Tüm hedefler yutuldu! Kalan süre: " + Math.ceil(timeLeft) + " sn"
-      : "Tüm " + TOTAL_LEVELS + " bölümü başarıyla tamamladın!";
-    nextLevelBtn.textContent = currentLevel < TOTAL_LEVELS
-      ? "BÖLÜM " + nextNum + "'İ OYNA ▶"
-      : "BÖLÜM 1'DEN YENİDEN OYNA ▶";
-    completeModal.classList.add("active");
-  }
-
-  function triggerCupcake() {
-    if (gameState !== "PLAYING" || cupcakes <= 0) return;
-    cupcakes -= 1;
-    hole.boostTimer = 5.5;
-    playCupcakeSound();
-    popups.push({
-      x: hole.x,
-      y: hole.y - hole.radius - 16,
-      text: "SÜPER ÇEKİM!",
-      life: 1.1,
-      maxLife: 1.1
-    });
-  }
-
-  function formatTime(sec) {
-    const s = Math.max(0, Math.ceil(sec));
-    const m = Math.floor(s / 60);
-    const rem = s % 60;
-    return m + ":" + (rem < 10 ? "0" : "") + rem;
-  }
-
-  function update(dt) {
-    if (gameState === "SPLASH") {
-      for (let i = 0; i < splashOrbitFruits.length; i++) {
-        const item = splashOrbitFruits[i];
-        item.phase += dt * 0.62 * item.speed;
-        if (item.phase >= 1) {
-          item.phase -= 1;
-          item.angle += 1.35;
-        }
-      }
-      return;
-    }
-
-    if (gameState !== "PLAYING") return;
-
-    timeLeft = Math.max(0, timeLeft - dt);
-    if (timeLeft <= 0) {
-      buildLevel(currentLevel);
-      return;
-    }
-
-    if (hole.boostTimer > 0) {
-      hole.boostTimer = Math.max(0, hole.boostTimer - dt);
-    }
-
-    let kx = 0;
-    let ky = 0;
-    if (keys["ArrowLeft"] || keys["KeyA"]) kx -= 1;
-    if (keys["ArrowRight"] || keys["KeyD"]) kx += 1;
-    if (keys["ArrowUp"] || keys["KeyW"]) ky -= 1;
-    if (keys["ArrowDown"] || keys["KeyS"]) ky += 1;
-    if (kx !== 0 && ky !== 0) {
-      const inv = 1 / Math.SQRT2;
-      kx *= inv;
-      ky *= inv;
-    }
-
-    let inputX = kx;
-    let inputY = ky;
-    if (joystick.active) {
-      const rawDx = joystick.curX - joystick.originX;
-      const rawDy = joystick.curY - joystick.originY;
-      const dist = Math.hypot(rawDx, rawDy);
-      const maxR = 54;
-      const deadzone = 5;
-      if (dist > deadzone) {
-        const clamped = Math.min(maxR, dist);
-        const norm = (clamped - deadzone) / (maxR - deadzone);
-        inputX = (rawDx / dist) * norm;
-        inputY = (rawDy / dist) * norm;
-      } else {
-        inputX = 0;
-        inputY = 0;
-      }
-    }
-
-    const maxSpeed = hole.boostTimer > 0 ? 590 : 450;
-    const targetVx = inputX * maxSpeed;
-    const targetVy = inputY * maxSpeed;
-    const accel = 14;
-    hole.vx += (targetVx - hole.vx) * Math.min(1, accel * dt);
-    hole.vy += (targetVy - hole.vy) * Math.min(1, accel * dt);
-
-    hole.x += hole.vx * dt;
-    hole.y += hole.vy * dt;
-
-    const bound = HALF_ARENA - hole.radius - 16;
-    if (hole.x < -bound) { hole.x = -bound; hole.vx = 0; }
-    if (hole.x > bound)  { hole.x = bound;  hole.vx = 0; }
-    if (hole.y < -bound) { hole.y = -bound; hole.vy = 0; }
-    if (hole.y > bound)  { hole.y = bound;  hole.vy = 0; }
-
-    const pullRadius = hole.radius * (hole.boostTimer > 0 ? 2.3 : 1.55);
-    for (let i = 0; i < fruits.length; i++) {
-      const f = fruits[i];
-      if (f.state === "EATEN") continue;
-
-      const def = FRUIT_TYPES[f.type];
-      const dx = hole.x - f.x;
-      const dy = hole.y - f.y;
-      const dist = Math.hypot(dx, dy);
-
-      if (f.state === "IDLE") {
-        if (dist < pullRadius + def.radius * 0.75) {
-          f.state = "TOPPLING";
-          const len = Math.max(0.001, dist);
-          f.tiltDirX = dx / len;
-          f.tiltDirY = dy / len;
-        }
-      } else if (f.state === "TOPPLING") {
-        const len = Math.max(0.001, dist);
-        f.tiltDirX = dx / len;
-        f.tiltDirY = dy / len;
-        f.tilt = Math.min(1.3, f.tilt + dt * 6.0);
-
-        const pullSpeed = (hole.boostTimer > 0 ? 360 : 240) + (1 - Math.min(1, dist / (pullRadius + 40))) * 160;
-        f.x += f.tiltDirX * pullSpeed * dt;
-        f.y += f.tiltDirY * pullSpeed * dt;
-
-        if (dist < hole.radius * 0.88) {
-          f.state = "FALLING";
-          f.fallProgress = 0;
-        }
-      } else if (f.state === "FALLING") {
-        f.fallProgress += dt * 4.5;
-        f.x += (hole.x - f.x) * Math.min(1, dt * 12);
-        f.y += (hole.y - f.y) * Math.min(1, dt * 12);
-        f.z = Math.max(-46, f.z - dt * 130);
-        f.tilt = Math.min(1.55, f.tilt + dt * 4.5);
-        f.scale = Math.max(0.15, 1 - f.fallProgress * 0.82);
-
-        if (f.fallProgress >= 1) {
-          f.state
+  const BGM_LEAD = [523.25,0,659.25,587.33,523.25,0,392,0,440,0,523

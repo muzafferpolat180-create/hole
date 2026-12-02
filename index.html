@@ -441,19 +441,20 @@
     c.closePath();
   }
 
-  // --- OYUN SABİTLERİ & DURUMU ---
+  // --- OYUN SABİTLERİ & İRİ NESNE ÖLÇEKLERİ ---
   const TOTAL_LEVELS = 20;
   const ARENA_SIZE = 2400;
   const HALF_ARENA = ARENA_SIZE / 2;
-  const TILE_SIZE = 80;
+  const TILE_SIZE = 96;
+  const CAMERA_ZOOM = 1.22;
 
   const FRUIT_TYPES = {
-    kiwi:   { name: "Kivi",     radius: 23, height: 14, xp: 1 },
-    roll:   { name: "Rulo",     radius: 24, height: 22, xp: 2 },
-    apple:  { name: "Elma",     radius: 26, height: 26, xp: 2 },
-    banana: { name: "Muz",      radius: 30, height: 22, xp: 3 },
-    orange: { name: "Portakal", radius: 32, height: 30, xp: 3 },
-    melon:  { name: "Karpuz",   radius: 42, height: 36, xp: 5 }
+    kiwi:   { name: "Kivi",     radius: 36, height: 22, xp: 1 },
+    roll:   { name: "Rulo",     radius: 38, height: 34, xp: 2 },
+    apple:  { name: "Elma",     radius: 42, height: 40, xp: 2 },
+    banana: { name: "Muz",      radius: 48, height: 34, xp: 3 },
+    orange: { name: "Portakal", radius: 50, height: 46, xp: 3 },
+    melon:  { name: "Karpuz",   radius: 66, height: 56, xp: 5 }
   };
 
   const ALL_FRUIT_KEYS = ["kiwi", "roll", "apple", "banana", "orange", "melon"];
@@ -473,8 +474,8 @@
     y: 130,
     vx: 0,
     vy: 0,
-    radius: 72,
-    targetRadius: 72,
+    radius: 96,
+    targetRadius: 96,
     sizeLevel: 1,
     xp: 0,
     xpToNext: 10,
@@ -490,12 +491,12 @@
   let targetOrder = [];
 
   const splashOrbitFruits = [
-    { type: "apple",  angle: 0.2, dist: 158, speed: 0.85, phase: 0.0 },
-    { type: "kiwi",   angle: 1.3, dist: 142, speed: 1.05, phase: 0.35 },
-    { type: "banana", angle: 2.3, dist: 172, speed: 0.78, phase: 0.65 },
-    { type: "orange", angle: 3.4, dist: 150, speed: 0.95, phase: 0.15 },
-    { type: "melon",  angle: 4.5, dist: 180, speed: 0.72, phase: 0.5 },
-    { type: "roll",   angle: 5.4, dist: 140, speed: 1.10, phase: 0.8 }
+    { type: "apple",  angle: 0.2, dist: 175, speed: 0.85, phase: 0.0 },
+    { type: "kiwi",   angle: 1.3, dist: 158, speed: 1.05, phase: 0.35 },
+    { type: "banana", angle: 2.3, dist: 190, speed: 0.78, phase: 0.65 },
+    { type: "orange", angle: 3.4, dist: 168, speed: 0.95, phase: 0.15 },
+    { type: "melon",  angle: 4.5, dist: 198, speed: 0.72, phase: 0.5 },
+    { type: "roll",   angle: 5.4, dist: 156, speed: 1.10, phase: 0.8 }
   ];
 
   const keys = Object.create(null);
@@ -535,21 +536,21 @@
     hole.vx = 0;
     hole.vy = 0;
     hole.sizeLevel = 1 + Math.floor((currentLevel - 1) / 5);
-    hole.radius = 70 + (hole.sizeLevel - 1) * 14;
+    hole.radius = 96 + (hole.sizeLevel - 1) * 18;
     hole.targetRadius = hole.radius;
     hole.xp = 0;
     hole.xpToNext = 8 + currentLevel * 2;
     hole.boostTimer = 0;
     hole.pulseTimer = 0;
 
-    timeLeft = Math.max(85, 210 - (currentLevel - 1) * 5);
+    timeLeft = Math.max(90, 215 - (currentLevel - 1) * 5);
 
     const primaryType = ALL_FRUIT_KEYS[(currentLevel - 1) % 4];
     const secondaryType = ALL_FRUIT_KEYS[(currentLevel % 5) + 1];
     const hasThird = currentLevel >= 6;
     const tertiaryType = ALL_FRUIT_KEYS[(currentLevel + 2) % ALL_FRUIT_KEYS.length];
 
-    const primaryGoal = 26 + currentLevel * 6;
+    const primaryGoal = 24 + currentLevel * 5;
     const secondaryGoal = 8 + currentLevel * 2;
     const tertiaryGoal = hasThird ? (4 + Math.floor(currentLevel * 0.8)) : 0;
 
@@ -576,7 +577,7 @@
       for (let t = 0; t < tiers; t++) {
         fruits.push({
           type: type,
-          x: cx + (t % 2 === 0 ? 0 : 1.5),
+          x: cx + (t % 2 === 0 ? 0 : 2),
           y: cy,
           z: t * (def.height * 0.72),
           rot: (cx * 0.03 + cy * 0.02 + t * 0.7) % (Math.PI * 2),
@@ -598,10 +599,10 @@
       while (spawned < spawnTotal) {
         const tiers = (idx % 4 === 0 && spawned + 3 <= spawnTotal) ? 3 : ((idx % 2 === 0 && spawned + 2 <= spawnTotal) ? 2 : 1);
         const angle = idx * 2.39996 + tIdx * 1.1;
-        const dist = 165 + tIdx * 75 + Math.sqrt(idx) * 128;
-        const tx = Math.max(-HALF_ARENA + 120, Math.min(HALF_ARENA - 120, Math.cos(angle) * dist));
-        const ty = Math.max(-HALF_ARENA + 120, Math.min(HALF_ARENA - 120, Math.sin(angle) * dist - 120));
-        if (Math.hypot(tx - hole.x, ty - hole.y) > 155) {
+        const dist = 195 + tIdx * 85 + Math.sqrt(idx) * 145;
+        const tx = Math.max(-HALF_ARENA + 150, Math.min(HALF_ARENA - 150, Math.cos(angle) * dist));
+        const ty = Math.max(-HALF_ARENA + 150, Math.min(HALF_ARENA - 150, Math.sin(angle) * dist - 110));
+        if (Math.hypot(tx - hole.x, ty - hole.y) > 185) {
           addTower(tx, ty, tKey, tiers);
           spawned += tiers;
         }
@@ -610,14 +611,14 @@
     });
 
     const fillerTypes = ["apple", "orange", "melon", "banana"];
-    const fillerClusters = 18 + currentLevel * 2;
+    const fillerClusters = 20 + currentLevel * 2;
     for (let k = 0; k < fillerClusters; k++) {
       const fType = fillerTypes[k % fillerTypes.length];
       const ang = k * 1.18 + 0.4;
-      const dist = 360 + (k % 6) * 175;
-      const fx = Math.max(-HALF_ARENA + 140, Math.min(HALF_ARENA - 140, Math.cos(ang) * dist));
-      const fy = Math.max(-HALF_ARENA + 140, Math.min(HALF_ARENA - 140, Math.sin(ang) * dist));
-      if (Math.hypot(fx - hole.x, fy - hole.y) > 210) {
+      const dist = 390 + (k % 6) * 185;
+      const fx = Math.max(-HALF_ARENA + 160, Math.min(HALF_ARENA - 160, Math.cos(ang) * dist));
+      const fy = Math.max(-HALF_ARENA + 160, Math.min(HALF_ARENA - 160, Math.sin(ang) * dist));
+      if (Math.hypot(fx - hole.x, fy - hole.y) > 240) {
         addTower(fx, fy, fType, fType === "melon" ? 2 : 3);
       }
     }
@@ -699,7 +700,7 @@
     playBoostSound();
     popups.push({
       x: hole.x,
-      y: hole.y - hole.radius - 18,
+      y: hole.y - hole.radius - 22,
       text: "SÜPER ÇEKİM!",
       color: "#ffd166",
       life: 1.15,
@@ -708,18 +709,18 @@
   }
 
   function spawnSwallowParticles(x, y, color) {
-    for (let i = 0; i < 6; i++) {
-      const ang = (i / 6) * Math.PI * 2 + Math.random() * 0.5;
-      const spd = 45 + Math.random() * 75;
+    for (let i = 0; i < 8; i++) {
+      const ang = (i / 8) * Math.PI * 2 + Math.random() * 0.5;
+      const spd = 55 + Math.random() * 90;
       particles.push({
         x: x,
         y: y,
         vx: Math.cos(ang) * spd,
-        vy: Math.sin(ang) * spd - 25,
-        r: 3.5 + Math.random() * 3,
+        vy: Math.sin(ang) * spd - 30,
+        r: 4.5 + Math.random() * 4,
         color: color,
-        life: 0.45,
-        maxLife: 0.45
+        life: 0.48,
+        maxLife: 0.48
       });
     }
   }
@@ -782,19 +783,19 @@
       }
     }
 
-    const maxSpeed = hole.boostTimer > 0 ? 600 : 460;
+    const maxSpeed = hole.boostTimer > 0 ? 620 : 480;
     hole.vx += (inputX * maxSpeed - hole.vx) * Math.min(1, 14 * dt);
     hole.vy += (inputY * maxSpeed - hole.vy) * Math.min(1, 14 * dt);
     hole.x += hole.vx * dt;
     hole.y += hole.vy * dt;
 
-    const bound = HALF_ARENA - hole.radius - 16;
+    const bound = HALF_ARENA - hole.radius - 20;
     if (hole.x < -bound) { hole.x = -bound; hole.vx = 0; }
     if (hole.x > bound)  { hole.x = bound;  hole.vx = 0; }
     if (hole.y < -bound) { hole.y = -bound; hole.vy = 0; }
     if (hole.y > bound)  { hole.y = bound;  hole.vy = 0; }
 
-    const pullRadius = hole.radius * (hole.boostTimer > 0 ? 2.35 : 1.58);
+    const pullRadius = hole.radius * (hole.boostTimer > 0 ? 2.35 : 1.62);
     const fruitColors = {
       kiwi: "#8bc728",
       roll: "#f5d7a3",
@@ -811,7 +812,7 @@
       const dx = hole.x - f.x;
       const dy = hole.y - f.y;
       const dist = Math.hypot(dx, dy);
-      const canSwallow = hole.radius >= def.radius * 1.15 || hole.boostTimer > 0;
+      const canSwallow = hole.radius >= def.radius * 0.95 || hole.boostTimer > 0;
 
       if (f.state === "IDLE") {
         if (canSwallow && dist < pullRadius + def.radius * 0.75) {
@@ -825,7 +826,7 @@
         f.tiltDirX = dx / len;
         f.tiltDirY = dy / len;
         f.tilt = Math.min(1.3, f.tilt + dt * 6.2);
-        const pullSpeed = (hole.boostTimer > 0 ? 370 : 250) + (1 - Math.min(1, dist / (pullRadius + 40))) * 165;
+        const pullSpeed = (hole.boostTimer > 0 ? 380 : 260) + (1 - Math.min(1, dist / (pullRadius + 45))) * 170;
         f.x += f.tiltDirX * pullSpeed * dt;
         f.y += f.tiltDirY * pullSpeed * dt;
         if (dist < hole.radius * 0.88) {
@@ -836,7 +837,7 @@
         f.fallProgress += dt * 4.6;
         f.x += (hole.x - f.x) * Math.min(1, dt * 13);
         f.y += (hole.y - f.y) * Math.min(1, dt * 13);
-        f.z = Math.max(-46, f.z - dt * 135);
+        f.z = Math.max(-56, f.z - dt * 155);
         f.tilt = Math.min(1.55, f.tilt + dt * 4.5);
         f.scale = Math.max(0.15, 1 - f.fallProgress * 0.82);
 
@@ -859,12 +860,12 @@
             hole.xp -= hole.xpToNext;
             hole.sizeLevel += 1;
             hole.xpToNext = Math.round(hole.xpToNext * 1.28) + 3;
-            hole.targetRadius = Math.min(175, hole.targetRadius + 14);
+            hole.targetRadius = Math.min(220, hole.targetRadius + 18);
             hole.pulseTimer = 0.55;
             playSizeUpSound();
             popups.push({
               x: hole.x,
-              y: hole.y - hole.radius - 14,
+              y: hole.y - hole.radius - 18,
               text: "BOYUT " + hole.sizeLevel + "!",
               color: "#7ee8fa",
               life: 0.95,
@@ -872,8 +873,8 @@
             });
           } else {
             popups.push({
-              x: f.x + (Math.random() - 0.5) * 24,
-              y: f.y - 16,
+              x: f.x + (Math.random() - 0.5) * 28,
+              y: f.y - 20,
               text: isTarget ? "+1" : "+" + def.xp + " XP",
               color: isTarget ? "#ffffff" : "#ffe066",
               life: 0.72,
@@ -892,7 +893,7 @@
 
     for (let p = popups.length - 1; p >= 0; p--) {
       popups[p].life -= dt;
-      popups[p].y -= dt * 54;
+      popups[p].y -= dt * 56;
       if (popups[p].life <= 0) popups.splice(p, 1);
     }
 
@@ -906,6 +907,14 @@
     }
   }
 
+  function worldToScreenX(wx, camX) {
+    return (wx - camX) * CAMERA_ZOOM + viewW * 0.5;
+  }
+
+  function worldToScreenY(wy, camY) {
+    return (wy - camY) * CAMERA_ZOOM + viewH * 0.5;
+  }
+
   function drawArenaAndFruits(camX, camY) {
     const seaGrad = ctx.createLinearGradient(0, 0, 0, viewH);
     seaGrad.addColorStop(0, "#4ec5ff");
@@ -914,12 +923,14 @@
     ctx.fillStyle = seaGrad;
     ctx.fillRect(0, 0, viewW, viewH);
 
-    const waveTile = 140;
+    const waveTile = 150;
     const waveOffset = Math.sin(performance.now() * 0.0018) * 14;
-    const wStartX = Math.floor((camX - viewW * 0.6) / waveTile) * waveTile;
-    const wEndX = Math.ceil((camX + viewW * 0.6) / waveTile) * waveTile;
-    const wStartY = Math.floor((camY - viewH * 0.6) / waveTile) * waveTile;
-    const wEndY = Math.ceil((camY + viewH * 0.6) / waveTile) * waveTile;
+    const spanX = (viewW * 0.65) / CAMERA_ZOOM;
+    const spanY = (viewH * 0.65) / CAMERA_ZOOM;
+    const wStartX = Math.floor((camX - spanX) / waveTile) * waveTile;
+    const wEndX = Math.ceil((camX + spanX) / waveTile) * waveTile;
+    const wStartY = Math.floor((camY - spanY) / waveTile) * waveTile;
+    const wEndY = Math.ceil((camY + spanY) / waveTile) * waveTile;
 
     ctx.strokeStyle = "rgba(255, 255, 255, 0.25)";
     ctx.lineWidth = 3;
@@ -929,52 +940,59 @@
         const ix = Math.floor(wx / waveTile);
         const iy = Math.floor(wy / waveTile);
         if (((ix + iy) & 1) === 0) {
-          const sx = wx - camX + viewW * 0.5 + ((iy & 1) ? 35 : 0) + waveOffset;
-          const sy = wy - camY + viewH * 0.5;
+          const sx = worldToScreenX(wx + ((iy & 1) ? 35 : 0) + waveOffset * 0.5, camX);
+          const sy = worldToScreenY(wy, camY);
           ctx.beginPath();
-          ctx.moveTo(sx - 18, sy);
-          ctx.quadraticCurveTo(sx - 6, sy - 6, sx + 6, sy);
-          ctx.quadraticCurveTo(sx + 18, sy + 6, sx + 30, sy);
+          ctx.moveTo(sx - 20, sy);
+          ctx.quadraticCurveTo(sx - 6, sy - 7, sx + 7, sy);
+          ctx.quadraticCurveTo(sx + 20, sy + 7, sx + 34, sy);
           ctx.stroke();
         }
       }
     }
 
-    const arenaScreenX = -HALF_ARENA - camX + viewW * 0.5;
-    const arenaScreenY = -HALF_ARENA - camY + viewH * 0.5;
+    const arenaScreenX = worldToScreenX(-HALF_ARENA, camX);
+    const arenaScreenY = worldToScreenY(-HALF_ARENA, camY);
+    const arenaScreenW = ARENA_SIZE * CAMERA_ZOOM;
+    const arenaScreenH = ARENA_SIZE * CAMERA_ZOOM;
 
     ctx.fillStyle = "rgba(255, 255, 255, 0.58)";
-    drawRoundRectPath(ctx, arenaScreenX - 18, arenaScreenY - 18, ARENA_SIZE + 36, ARENA_SIZE + 36, 28);
+    drawRoundRectPath(ctx, arenaScreenX - 22, arenaScreenY - 22, arenaScreenW + 44, arenaScreenH + 44, 32);
     ctx.fill();
 
     ctx.fillStyle = "#d982a6";
-    drawRoundRectPath(ctx, arenaScreenX - 6, arenaScreenY - 4, ARENA_SIZE + 12, ARENA_SIZE + 18, 18);
+    drawRoundRectPath(ctx, arenaScreenX - 8, arenaScreenY - 5, arenaScreenW + 16, arenaScreenH + 22, 20);
     ctx.fill();
 
-    // Açık Pembe (#ffd6e7) ve Beyaz (#ffffff) dama zemin
-    const minCol = Math.max(0, Math.floor((camX - viewW * 0.6 + HALF_ARENA) / TILE_SIZE));
-    const maxCol = Math.min(Math.floor(ARENA_SIZE / TILE_SIZE) - 1, Math.ceil((camX + viewW * 0.6 + HALF_ARENA) / TILE_SIZE));
-    const minRow = Math.max(0, Math.floor((camY - viewH * 0.6 + HALF_ARENA) / TILE_SIZE));
-    const maxRow = Math.min(Math.floor(ARENA_SIZE / TILE_SIZE) - 1, Math.ceil((camY + viewH * 0.6 + HALF_ARENA) / TILE_SIZE));
+    const screenTile = TILE_SIZE * CAMERA_ZOOM;
+    const minCol = Math.max(0, Math.floor((camX - spanX + HALF_ARENA) / TILE_SIZE));
+    const maxCol = Math.min(Math.floor(ARENA_SIZE / TILE_SIZE) - 1, Math.ceil((camX + spanX + HALF_ARENA) / TILE_SIZE));
+    const minRow = Math.max(0, Math.floor((camY - spanY + HALF_ARENA) / TILE_SIZE));
+    const maxRow = Math.min(Math.floor(ARENA_SIZE / TILE_SIZE) - 1, Math.ceil((camY + spanY + HALF_ARENA) / TILE_SIZE));
 
     for (let r = minRow; r <= maxRow; r++) {
       for (let c = minCol; c <= maxCol; c++) {
         ctx.fillStyle = ((r + c) & 1) === 0 ? "#ffffff" : "#ffd6e7";
-        ctx.fillRect(arenaScreenX + c * TILE_SIZE, arenaScreenY + r * TILE_SIZE, TILE_SIZE + 1, TILE_SIZE + 1);
+        ctx.fillRect(
+          arenaScreenX + c * screenTile,
+          arenaScreenY + r * screenTile,
+          screenTile + 1.5,
+          screenTile + 1.5
+        );
       }
     }
 
     ctx.strokeStyle = "#f29ec0";
-    ctx.lineWidth = 6;
-    ctx.strokeRect(arenaScreenX, arenaScreenY, ARENA_SIZE, ARENA_SIZE);
+    ctx.lineWidth = 7;
+    ctx.strokeRect(arenaScreenX, arenaScreenY, arenaScreenW, arenaScreenH);
 
     const visibleFruits = [];
     for (let i = 0; i < fruits.length; i++) {
       const f = fruits[i];
       if (f.state === "EATEN") continue;
-      const sx = f.x - camX + viewW * 0.5;
-      const sy = f.y - camY + viewH * 0.5;
-      if (sx < -120 || sx > viewW + 120 || sy < -140 || sy > viewH + 140) continue;
+      const sx = worldToScreenX(f.x, camX);
+      const sy = worldToScreenY(f.y, camY);
+      if (sx < -160 || sx > viewW + 160 || sy < -180 || sy > viewH + 180) continue;
       visibleFruits.push({ f: f, sx: sx, sy: sy });
     }
 
@@ -982,50 +1000,51 @@
       return (a.f.y + a.f.z * 0.45) - (b.f.y + b.f.z * 0.45);
     });
 
-    const holeSX = hole.x - camX + viewW * 0.5;
-    const holeSY = hole.y - camY + viewH * 0.5;
+    const holeSX = worldToScreenX(hole.x, camX);
+    const holeSY = worldToScreenY(hole.y, camY);
+    const holeScreenR = hole.radius * CAMERA_ZOOM;
 
     for (let i = 0; i < visibleFruits.length; i++) {
       if (visibleFruits[i].f.state !== "FALLING") {
-        drawSingleFruit(visibleFruits[i].f, visibleFruits[i].sx, visibleFruits[i].sy, false, holeSX, holeSY, hole.radius);
+        drawSingleFruit(visibleFruits[i].f, visibleFruits[i].sx, visibleFruits[i].sy, false, holeSX, holeSY, holeScreenR);
       }
     }
 
-    drawBlackHole(holeSX, holeSY, gameState === "PLAYING");
+    drawBlackHole(holeSX, holeSY, holeScreenR, gameState === "PLAYING");
 
     ctx.save();
     ctx.beginPath();
-    ctx.arc(holeSX, holeSY, hole.radius * 0.96, 0, Math.PI * 2);
+    ctx.arc(holeSX, holeSY, holeScreenR * 0.96, 0, Math.PI * 2);
     ctx.clip();
     for (let i = 0; i < visibleFruits.length; i++) {
       if (visibleFruits[i].f.state === "FALLING") {
-        drawSingleFruit(visibleFruits[i].f, visibleFruits[i].sx, visibleFruits[i].sy, true, holeSX, holeSY, hole.radius);
+        drawSingleFruit(visibleFruits[i].f, visibleFruits[i].sx, visibleFruits[i].sy, true, holeSX, holeSY, holeScreenR);
       }
     }
     ctx.restore();
 
     for (let pt = 0; pt < particles.length; pt++) {
       const part = particles[pt];
-      const px = part.x - camX + viewW * 0.5;
-      const py = part.y - camY + viewH * 0.5;
+      const px = worldToScreenX(part.x, camX);
+      const py = worldToScreenY(part.y, camY);
       ctx.save();
       ctx.globalAlpha = Math.max(0, part.life / part.maxLife);
       ctx.fillStyle = part.color;
       ctx.beginPath();
-      ctx.arc(px, py, part.r, 0, Math.PI * 2);
+      ctx.arc(px, py, part.r * CAMERA_ZOOM, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
     }
 
     for (let p = 0; p < popups.length; p++) {
       const pop = popups[p];
-      const px = pop.x - camX + viewW * 0.5;
-      const py = pop.y - camY + viewH * 0.5;
+      const px = worldToScreenX(pop.x, camX);
+      const py = worldToScreenY(pop.y, camY);
       ctx.save();
       ctx.globalAlpha = Math.max(0, Math.min(1, pop.life / (pop.maxLife * 0.4)));
-      ctx.font = "900 23px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.font = "900 26px -apple-system, BlinkMacSystemFont, sans-serif";
       ctx.textAlign = "center";
-      ctx.lineWidth = 5;
+      ctx.lineWidth = 5.5;
       ctx.strokeStyle = "#182032";
       ctx.strokeText(pop.text, px, py);
       ctx.fillStyle = pop.color || "#ffffff";
@@ -1037,20 +1056,20 @@
   function drawSplashShowcase() {
     const cx = viewW * 0.5;
     const cy = viewH * 0.52;
-    const showcaseR = Math.min(92, Math.max(70, viewW * 0.2));
+    const showcaseR = Math.min(112, Math.max(88, viewW * 0.24));
 
-    const auraGrad = ctx.createRadialGradient(cx, cy, showcaseR * 0.85, cx, cy, showcaseR * 1.7);
+    const auraGrad = ctx.createRadialGradient(cx, cy, showcaseR * 0.85, cx, cy, showcaseR * 1.75);
     auraGrad.addColorStop(0, "rgba(84, 232, 255, 0.48)");
     auraGrad.addColorStop(0.55, "rgba(255, 190, 11, 0.24)");
     auraGrad.addColorStop(1, "rgba(84, 232, 255, 0)");
     ctx.fillStyle = auraGrad;
     ctx.beginPath();
-    ctx.arc(cx, cy, showcaseR * 1.7, 0, Math.PI * 2);
+    ctx.arc(cx, cy, showcaseR * 1.75, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.fillStyle = "#121722";
     ctx.beginPath();
-    ctx.arc(cx, cy, showcaseR + 10, 0, Math.PI * 2);
+    ctx.arc(cx, cy, showcaseR + 11, 0, Math.PI * 2);
     ctx.fill();
 
     const rimGrad = ctx.createLinearGradient(cx - showcaseR, cy - showcaseR, cx + showcaseR, cy + showcaseR);
@@ -1059,9 +1078,9 @@
     rimGrad.addColorStop(1, "#6c7a8e");
     ctx.fillStyle = rimGrad;
     ctx.beginPath();
-    ctx.arc(cx, cy, showcaseR + 4, 0, Math.PI * 2);
+    ctx.arc(cx, cy, showcaseR + 4.5, 0, Math.PI * 2);
     ctx.fill();
-    ctx.lineWidth = 3.5;
+    ctx.lineWidth = 4;
     ctx.strokeStyle = "#121722";
     ctx.stroke();
 
@@ -1079,13 +1098,13 @@
       const fy = cy + Math.sin(curAng) * curDist * 0.82;
       const fakeFruit = {
         type: item.type,
-        z: (1 - ease) * 18,
+        z: (1 - ease) * 20,
         rot: curAng,
         tilt: ease * 1.1,
         tiltDirX: Math.cos(curAng + Math.PI),
         tiltDirY: Math.sin(curAng + Math.PI),
         state: "IDLE",
-        scale: Math.max(0.28, 1.18 * (1 - ease * 0.72))
+        scale: Math.max(0.3, 1.05 * (1 - ease * 0.7))
       };
 
       if (curDist < showcaseR * 0.85) {
@@ -1103,21 +1122,22 @@
 
   function drawSingleFruit(f, sx, sy, isFalling, holeSX, holeSY, holeR) {
     const def = FRUIT_TYPES[f.type] || FRUIT_TYPES.kiwi;
-    const r = def.radius * f.scale;
-    const h = def.height * f.scale;
-    const elevatedY = sy - f.z;
+    const zoomScale = isFalling ? CAMERA_ZOOM : CAMERA_ZOOM;
+    const r = def.radius * f.scale * zoomScale;
+    const h = def.height * f.scale * zoomScale;
+    const elevatedY = sy - f.z * zoomScale;
 
     if (!isFalling) {
-      const shadowScale = Math.max(0.65, 1 - f.z * 0.004);
+      const shadowScale = Math.max(0.65, 1 - f.z * 0.003);
       const gradShadow = ctx.createRadialGradient(
-        sx + 4 + f.tilt * 8, sy + 6, r * 0.1,
-        sx + 4 + f.tilt * 8, sy + 6, r * 1.15 * shadowScale
+        sx + 5 + f.tilt * 10, sy + 8, r * 0.1,
+        sx + 5 + f.tilt * 10, sy + 8, r * 1.15 * shadowScale
       );
       gradShadow.addColorStop(0, "rgba(85, 32, 54, 0.25)");
       gradShadow.addColorStop(1, "rgba(85, 32, 54, 0)");
       ctx.fillStyle = gradShadow;
       ctx.beginPath();
-      ctx.ellipse(sx + 4 + f.tilt * 8, sy + 6, r * 1.15 * shadowScale, r * 0.62 * shadowScale, 0, 0, Math.PI * 2);
+      ctx.ellipse(sx + 5 + f.tilt * 10, sy + 8, r * 1.15 * shadowScale, r * 0.62 * shadowScale, 0, 0, Math.PI * 2);
       ctx.fill();
     }
 
@@ -1144,7 +1164,7 @@
       ctx.lineTo(r, topY);
       ctx.closePath();
       ctx.fill();
-      ctx.lineWidth = 2.2;
+      ctx.lineWidth = 2.6;
       ctx.strokeStyle = "#2b190b";
       ctx.stroke();
 
@@ -1156,7 +1176,7 @@
       ctx.beginPath();
       ctx.ellipse(0, topY, r * 0.96, r * 0.54, 0, 0, Math.PI * 2);
       ctx.fill();
-      ctx.lineWidth = 2.2;
+      ctx.lineWidth = 2.6;
       ctx.strokeStyle = "#3a220e";
       ctx.stroke();
 
@@ -1169,7 +1189,7 @@
         const a = (s / 14) * Math.PI * 2;
         ctx.fillStyle = "#1c2212";
         ctx.beginPath();
-        ctx.arc(Math.cos(a) * r * 0.56, topY + Math.sin(a) * r * 0.31, 1.8 * f.scale, 0, Math.PI * 2);
+        ctx.arc(Math.cos(a) * r * 0.56, topY + Math.sin(a) * r * 0.31, 2.2 * f.scale, 0, Math.PI * 2);
         ctx.fill();
       }
     } else if (f.type === "roll") {
@@ -1186,7 +1206,7 @@
       ctx.lineTo(r, topY);
       ctx.closePath();
       ctx.fill();
-      ctx.lineWidth = 2.2;
+      ctx.lineWidth = 2.6;
       ctx.strokeStyle = "#4d3518";
       ctx.stroke();
 
@@ -1197,7 +1217,7 @@
       ctx.stroke();
 
       ctx.strokeStyle = "#b87a3d";
-      ctx.lineWidth = 2.4 * f.scale;
+      ctx.lineWidth = 2.8 * f.scale;
       ctx.beginPath();
       for (let t = 0; t <= 24; t++) {
         const ang = t * 0.42;
@@ -1217,7 +1237,7 @@
       ctx.beginPath();
       ctx.arc(0, 0, r * 0.92, 0, Math.PI * 2);
       ctx.fill();
-      ctx.lineWidth = 2.2;
+      ctx.lineWidth = 2.6;
       ctx.strokeStyle = "#4d060d";
       ctx.stroke();
 
@@ -1227,7 +1247,7 @@
       ctx.fill();
 
       ctx.strokeStyle = "#4a2c11";
-      ctx.lineWidth = 3 * f.scale;
+      ctx.lineWidth = 3.5 * f.scale;
       ctx.beginPath();
       ctx.moveTo(0, -r * 0.78);
       ctx.lineTo(r * 0.12, -r * 1.12);
@@ -1251,7 +1271,7 @@
       ctx.quadraticCurveTo(-r * 0.1, r * 0.32, -r * 0.78, -r * 0.38);
       ctx.closePath();
       ctx.fill();
-      ctx.lineWidth = 2.2;
+      ctx.lineWidth = 2.6;
       ctx.strokeStyle = "#5c4204";
       ctx.stroke();
       ctx.restore();
@@ -1264,13 +1284,13 @@
       ctx.beginPath();
       ctx.arc(0, 0, r * 0.92, 0, Math.PI * 2);
       ctx.fill();
-      ctx.lineWidth = 2.2;
+      ctx.lineWidth = 2.6;
       ctx.strokeStyle = "#5e2100";
       ctx.stroke();
 
       ctx.fillStyle = "#2d8a14";
       ctx.beginPath();
-      ctx.arc(0, -r * 0.78, 4.5 * f.scale, 0, Math.PI * 2);
+      ctx.arc(0, -r * 0.78, 5.5 * f.scale, 0, Math.PI * 2);
       ctx.fill();
     } else if (f.type === "melon") {
       const melGrad = ctx.createRadialGradient(-r * 0.3, -r * 0.32, r * 0.12, 0, 0, r * 1.05);
@@ -1281,12 +1301,12 @@
       ctx.beginPath();
       ctx.ellipse(0, 0, r * 0.98, r * 0.84, 0, 0, Math.PI * 2);
       ctx.fill();
-      ctx.lineWidth = 2.4;
+      ctx.lineWidth = 2.8;
       ctx.strokeStyle = "#0e380e";
       ctx.stroke();
 
       ctx.strokeStyle = "#175917";
-      ctx.lineWidth = 3 * f.scale;
+      ctx.lineWidth = 3.5 * f.scale;
       for (let st = -1; st <= 1; st++) {
         ctx.beginPath();
         ctx.ellipse(0, 0, r * (0.42 + Math.abs(st) * 0.24), r * 0.8, 0, -Math.PI * 0.45, Math.PI * 0.45);
@@ -1304,9 +1324,9 @@
     }
   }
 
-  function drawBlackHole(x, y, showLabel) {
-    const pulseBoost = hole.pulseTimer > 0 ? Math.sin((hole.pulseTimer / 0.55) * Math.PI) * 5 : 0;
-    const r = hole.radius + pulseBoost;
+  function drawBlackHole(x, y, baseR, showLabel) {
+    const pulseBoost = hole.pulseTimer > 0 ? Math.sin((hole.pulseTimer / 0.55) * Math.PI) * 6 : 0;
+    const r = baseR + pulseBoost;
 
     if (hole.boostTimer > 0) {
       const boostGrad = ctx.createRadialGradient(x, y, r * 0.9, x, y, r * 1.85);
@@ -1320,7 +1340,7 @@
 
     ctx.fillStyle = "#121722";
     ctx.beginPath();
-    ctx.arc(x, y, r + 9, 0, Math.PI * 2);
+    ctx.arc(x, y, r + 11, 0, Math.PI * 2);
     ctx.fill();
 
     const rimGrad = ctx.createLinearGradient(x - r, y - r, x + r, y + r);
@@ -1329,9 +1349,9 @@
     rimGrad.addColorStop(1, "#7b8798");
     ctx.fillStyle = rimGrad;
     ctx.beginPath();
-    ctx.arc(x, y, r + 4, 0, Math.PI * 2);
+    ctx.arc(x, y, r + 5, 0, Math.PI * 2);
     ctx.fill();
-    ctx.lineWidth = 3;
+    ctx.lineWidth = 3.5;
     ctx.strokeStyle = "#121722";
     ctx.stroke();
 
@@ -1343,29 +1363,29 @@
     const progressRatio = Math.max(0.08, Math.min(1, hole.xp / Math.max(1, hole.xpToNext)));
     const startAngle = Math.PI * 0.62;
     const endAngle = startAngle + Math.PI * 1.15 * progressRatio;
-    const arcRadius = r + 15;
+    const arcRadius = r + 17;
 
     ctx.save();
     ctx.lineCap = "round";
     ctx.strokeStyle = "#121722";
-    ctx.lineWidth = 18;
+    ctx.lineWidth = 20;
     ctx.beginPath();
     ctx.arc(x, y, arcRadius, startAngle, endAngle);
     ctx.stroke();
 
     ctx.strokeStyle = "#ffae00";
-    ctx.lineWidth = 11;
+    ctx.lineWidth = 12;
     ctx.beginPath();
     ctx.arc(x, y, arcRadius, startAngle, endAngle);
     ctx.stroke();
     ctx.restore();
 
     if (showLabel) {
-      const labelY = y + r + 34;
+      const labelY = y + r + 38;
       ctx.save();
-      ctx.font = "900 18px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.font = "900 19px -apple-system, BlinkMacSystemFont, sans-serif";
       ctx.textAlign = "center";
-      ctx.lineWidth = 4.5;
+      ctx.lineWidth = 5;
       ctx.strokeStyle = "#121722";
       ctx.strokeText("Boyut " + hole.sizeLevel, x, labelY);
       ctx.fillStyle = "#ffffff";
@@ -1564,7 +1584,7 @@
       drawSplashShowcase();
       return;
     }
-    drawArenaAndFruits(hole.x, hole.y - 40);
+    drawArenaAndFruits(hole.x, hole.y - 36);
     drawHud();
   }
 
@@ -1576,7 +1596,6 @@
     render();
   }
 
-  // --- OLAY DİNLEYİCİLERİ ---
   playBtn.addEventListener("click", function (e) {
     e.stopPropagation();
     startGame(1);

@@ -19,7 +19,7 @@
     height: 100%;
     overflow: hidden;
     background: #3bb6f6;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
   #gameCanvas {
     position: fixed;
@@ -42,8 +42,8 @@
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
-    padding: 36px 20px 44px;
-    background: radial-gradient(circle at 50% 50%, rgba(14, 38, 74, 0.12) 0%, rgba(11, 29, 60, 0.52) 100%);
+    padding: max(28px, env(safe-area-inset-top)) 20px max(34px, env(safe-area-inset-bottom));
+    background: radial-gradient(circle at 50% 50%, rgba(14, 38, 74, 0.08) 0%, rgba(11, 29, 60, 0.56) 100%);
     cursor: pointer;
   }
   .hero-header {
@@ -55,62 +55,64 @@
   }
   .season-pill {
     display: inline-block;
-    background: rgba(17, 29, 54, 0.88);
+    background: rgba(17, 29, 54, 0.9);
     color: #7ee8fa;
     border: 2.5px solid #35d0ff;
     border-radius: 999px;
-    padding: 5px 16px;
+    padding: 6px 18px;
     font-size: 12px;
     font-weight: 900;
     letter-spacing: 1.5px;
     margin-bottom: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
   }
   .game-logo {
     display: flex;
     flex-direction: column;
     align-items: center;
-    line-height: 0.92;
+    line-height: 0.9;
   }
   .logo-top {
-    font-size: clamp(34px, 9vw, 48px);
+    font-size: clamp(36px, 9.5vw, 52px);
     font-weight: 900;
     letter-spacing: 2px;
     color: #ffffff;
-    text-shadow: 0 4px 0 #182238, 0 8px 18px rgba(0, 0, 0, 0.45);
+    text-shadow: 0 4px 0 #182238, 0 8px 20px rgba(0, 0, 0, 0.5);
   }
   .logo-top span {
     color: #54e8ff;
     font-style: italic;
-    margin: 0 4px;
+    margin: 0 5px;
   }
   .logo-bottom {
-    font-size: clamp(58px, 16vw, 84px);
+    font-size: clamp(62px, 17vw, 90px);
     font-weight: 900;
     letter-spacing: 3px;
     color: #ffb703;
-    text-shadow: 0 6px 0 #182238, 0 12px 24px rgba(0, 0, 0, 0.45);
+    text-shadow: 0 6px 0 #182238, 0 14px 26px rgba(0, 0, 0, 0.5);
     margin-top: 4px;
   }
   .hero-footer {
-    width: min(340px, 86vw);
+    width: min(350px, 88vw);
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
   }
   .play-btn {
     width: 100%;
     border: 4px solid #152218;
-    border-radius: 26px;
-    background: linear-gradient(180deg, #8ef538 0%, #4ec916 55%, #2e9908 100%);
+    border-radius: 28px;
+    background: linear-gradient(180deg, #95fa3e 0%, #52cc18 52%, #2f9c08 100%);
     color: #ffffff;
-    font-size: clamp(24px, 6.5vw, 30px);
+    font-size: clamp(25px, 6.8vw, 32px);
     font-weight: 900;
-    letter-spacing: 1px;
+    letter-spacing: 1.2px;
     padding: 18px 28px;
     cursor: pointer;
     text-shadow: 0 3px 0 #152218;
-    box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.55), 0 8px 0 #152218, 0 16px 28px rgba(0, 0, 0, 0.38);
+    box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.6), 0 8px 0 #152218, 0 18px 30px rgba(0, 0, 0, 0.42);
+    transition: transform 0.08s ease;
   }
   .play-btn:active {
     transform: translateY(6px);
@@ -121,13 +123,13 @@
     color: #ffffff;
     font-size: 13px;
     font-weight: 800;
-    background: rgba(14, 28, 56, 0.65);
-    padding: 6px 14px;
+    background: rgba(14, 28, 56, 0.72);
+    padding: 7px 16px;
     border-radius: 999px;
-    border: 1.5px solid rgba(255, 255, 255, 0.25);
+    border: 1.5px solid rgba(255, 255, 255, 0.28);
     pointer-events: none;
   }
-  #levelCompleteModal {
+  .modal-backdrop {
     position: fixed;
     top: 0;
     left: 0;
@@ -138,44 +140,90 @@
     align-items: center;
     justify-content: center;
     padding: 20px;
-    background: rgba(14, 20, 36, 0.62);
+    background: rgba(14, 20, 36, 0.66);
   }
-  #levelCompleteModal.active {
+  .modal-backdrop.active {
     display: flex;
   }
-  .complete-card {
-    width: min(390px, 90vw);
-    background: #fffdf7;
+  .modal-card {
+    width: min(400px, 92vw);
+    background: #fffdf9;
     border: 4px solid #1b2234;
-    border-radius: 26px;
+    border-radius: 28px;
     padding: 24px 20px;
     text-align: center;
-    box-shadow: 0 10px 0 #1b2234;
+    box-shadow: 0 10px 0 #1b2234, 0 20px 40px rgba(0, 0, 0, 0.45);
   }
-  .complete-title {
+  .modal-badge {
+    display: inline-block;
+    background: #ff6b9d;
+    color: #ffffff;
+    border: 2.5px solid #1b2234;
+    border-radius: 999px;
+    padding: 4px 14px;
+    font-size: 12px;
+    font-weight: 900;
+    margin-bottom: 10px;
+  }
+  .modal-title {
     margin: 0 0 8px;
     font-size: 25px;
     font-weight: 900;
     color: #1b2234;
   }
-  .complete-desc {
+  .modal-desc {
     margin: 0 0 18px;
     font-size: 15px;
     font-weight: 700;
     color: #485673;
+    line-height: 1.4;
   }
-  #nextLevelBtn {
+  .stats-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .stat-pill {
+    flex: 1;
+    background: #fff0f6;
+    border: 2.5px solid #1b2234;
+    border-radius: 16px;
+    padding: 10px 8px;
+  }
+  .stat-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: #7c5266;
+    text-transform: uppercase;
+  }
+  .stat-val {
+    font-size: 18px;
+    font-weight: 900;
+    color: #1b2234;
+    margin-top: 2px;
+  }
+  .modal-btn {
     width: 100%;
     border: 4px solid #1b2234;
-    border-radius: 18px;
-    background: linear-gradient(180deg, #74e32b 0%, #37a80e 100%);
-    color: #fff;
+    border-radius: 20px;
+    background: linear-gradient(180deg, #7ee832 0%, #3ab010 100%);
+    color: #ffffff;
     font-size: 20px;
     font-weight: 900;
-    padding: 13px 20px;
+    padding: 14px 20px;
     cursor: pointer;
     text-shadow: 0 2px 0 #1b2234;
     box-shadow: 0 6px 0 #1b2234;
+    margin-bottom: 10px;
+  }
+  .modal-btn.secondary {
+    background: linear-gradient(180deg, #ff7eb3 0%, #e04882 100%);
+    margin-bottom: 0;
+  }
+  .modal-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #1b2234;
   }
 </style>
 </head>
@@ -191,16 +239,50 @@
     </div>
   </div>
   <div class="hero-footer">
-    <button id="playBtn" class="play-btn" type="button" onclick="window.__startAllInHole && window.__startAllInHole()">OYNA ▶</button>
+    <button id="playBtn" class="play-btn" type="button">OYNA ▶</button>
     <p class="hero-hint">Parmağını kaydır • Deliği büyüt • Hedefi yut</p>
   </div>
 </div>
 
-<div id="levelCompleteModal">
-  <div class="complete-card">
-    <h2 class="complete-title" id="completeTitle">BÖLÜM 1 TAMAMLANDI!</h2>
-    <p class="complete-desc" id="completeDesc">Harika iş çıkardın! Sıradaki bölüme geçmeye hazırsın.</p>
-    <button id="nextLevelBtn" type="button">BÖLÜM 2'Yİ OYNA ▶</button>
+<div id="levelCompleteModal" class="modal-backdrop">
+  <div class="modal-card">
+    <div class="modal-badge" id="completeBadge">HARİKA PERFORMANS</div>
+    <h2 class="modal-title" id="completeTitle">BÖLÜM 1 TAMAMLANDI!</h2>
+    <p class="modal-desc" id="completeDesc">Tüm hedef meyveler başarıyla yutuldu!</p>
+    <div class="stats-row">
+      <div class="stat-pill">
+        <div class="stat-label">Kalan Süre</div>
+        <div class="stat-val" id="statTime">1:45</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-label">Delik Boyutu</div>
+        <div class="stat-val" id="statSize">Boyut 3</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-label">Yutulan</div>
+        <div class="stat-val" id="statEaten">42</div>
+      </div>
+    </div>
+    <button id="nextLevelBtn" class="modal-btn" type="button">BÖLÜM 2'Yİ OYNA ▶</button>
+  </div>
+</div>
+
+<div id="pauseModal" class="modal-backdrop">
+  <div class="modal-card">
+    <div class="modal-badge">OYUN DURAKLATILDI</div>
+    <h2 class="modal-title" id="pauseTitle">BÖLÜM 1</h2>
+    <p class="modal-desc">Hedef meyveleri süre bitmeden kara deliğe çek!</p>
+    <button id="resumeBtn" class="modal-btn" type="button">DEVAM ET ▶</button>
+    <button id="restartBtn" class="modal-btn secondary" type="button">BÖLÜMÜ YENİDEN BAŞLAT ↻</button>
+  </div>
+</div>
+
+<div id="timeUpModal" class="modal-backdrop">
+  <div class="modal-card">
+    <div class="modal-badge">SÜRE DOLDU</div>
+    <h2 class="modal-title">ZAMAN BİTTİ!</h2>
+    <p class="modal-desc" id="timeUpDesc">Hedef meyvelerin tamamını toplamaya çok yaklaştın.</p>
+    <button id="retryBtn" class="modal-btn" type="button">TEKRAR DENE ▶</button>
   </div>
 </div>
 
@@ -212,11 +294,26 @@
   const ctx = canvas.getContext("2d");
   const splashEl = document.getElementById("splash");
   const playBtn = document.getElementById("playBtn");
+
   const completeModal = document.getElementById("levelCompleteModal");
+  const completeBadge = document.getElementById("completeBadge");
   const completeTitle = document.getElementById("completeTitle");
   const completeDesc = document.getElementById("completeDesc");
+  const statTime = document.getElementById("statTime");
+  const statSize = document.getElementById("statSize");
+  const statEaten = document.getElementById("statEaten");
   const nextLevelBtn = document.getElementById("nextLevelBtn");
 
+  const pauseModal = document.getElementById("pauseModal");
+  const pauseTitle = document.getElementById("pauseTitle");
+  const resumeBtn = document.getElementById("resumeBtn");
+  const restartBtn = document.getElementById("restartBtn");
+
+  const timeUpModal = document.getElementById("timeUpModal");
+  const timeUpDesc = document.getElementById("timeUpDesc");
+  const retryBtn = document.getElementById("retryBtn");
+
+  // --- SES & MÜZİK MOTORU (WEB AUDIO API) ---
   let audioCtx = null;
   let soundMuted = false;
   let bgmTimer = null;
@@ -260,40 +357,54 @@
     } catch (e) {}
   }
 
-  function playSwallowSound() {
+  function playSwallowSound(isTargetFruit) {
     if (soundMuted) return;
     const now = performance.now();
-    comboPitchStep = (now - lastSwallowTime < 550) ? Math.min(10, comboPitchStep + 1) : 0;
+    if (now - lastSwallowTime < 550) {
+      comboPitchStep = Math.min(12, comboPitchStep + 1);
+    } else {
+      comboPitchStep = 0;
+    }
     lastSwallowTime = now;
-    const baseFreq = 260 * Math.pow(2, comboPitchStep / 12);
+    const baseFreq = (isTargetFruit ? 290 : 235) * Math.pow(2, comboPitchStep / 12);
     playNote(baseFreq * 1.4, 0.11, "triangle", 0.16, 0, baseFreq * 0.55);
-    playNote(baseFreq * 2.0, 0.08, "sine", 0.09, 0.02, baseFreq * 2.4);
+    playNote(baseFreq * 2.0, 0.09, "sine", 0.10, 0.02, baseFreq * 2.5);
   }
 
   function playSizeUpSound() {
     if (soundMuted) return;
-    const notes = [392, 493.88, 587.33, 783.99];
+    const notes = [392.0, 493.88, 587.33, 783.99, 987.77];
     for (let i = 0; i < notes.length; i++) {
-      playNote(notes[i], 0.14, "triangle", 0.15, i * 0.055);
+      playNote(notes[i], 0.15, "triangle", 0.15, i * 0.05);
     }
   }
 
-  function playCupcakeSound() {
+  function playBoostSound() {
     if (soundMuted) return;
-    playNote(330, 0.35, "sawtooth", 0.11, 0, 880);
-    playNote(660, 0.25, "sine", 0.12, 0.08, 1120);
+    playNote(330, 0.36, "sawtooth", 0.11, 0, 880);
+    playNote(660, 0.28, "sine", 0.12, 0.07, 1180);
   }
 
   function playLevelWinSound() {
     if (soundMuted) return;
-    const melody = [523.25, 659.25, 783.99, 1046.5];
+    const melody = [523.25, 659.25, 783.99, 1046.5, 1318.5];
     for (let i = 0; i < melody.length; i++) {
-      playNote(melody[i], 0.22, "triangle", 0.17, i * 0.09);
+      playNote(melody[i], 0.24, "triangle", 0.17, i * 0.085);
     }
   }
 
-  const BGM_LEAD = [523.25,0,659.25,587.33,523.25,0,392,0,440,0,523.25,659.25,587.33,0,493.88,0,523.25,0,659.25,783.99,659.25,0,523.25,0,587.33,493.88,392,493.88,523.25,0,0,0];
-  const BGM_BASS = [130.81,0,196,0,130.81,0,196,0,174.61,0,220,0,196,0,246.94,0,130.81,0,196,0,164.81,0,196,0,196,0,246.94,0,130.81,0,196,0];
+  const BGM_LEAD = [
+    523.25, 0, 659.25, 587.33, 523.25, 0, 392.0, 0,
+    440.0, 0, 523.25, 659.25, 587.33, 0, 493.88, 0,
+    523.25, 0, 659.25, 783.99, 659.25, 0, 523.25, 0,
+    587.33, 493.88, 392.0, 493.88, 523.25, 0, 0, 0
+  ];
+  const BGM_BASS = [
+    130.81, 0, 196.0, 0, 130.81, 0, 196.0, 0,
+    174.61, 0, 220.0, 0, 196.0, 0, 246.94, 0,
+    130.81, 0, 196.0, 0, 164.81, 0, 196.0, 0,
+    196.0, 0, 246.94, 0, 130.81, 0, 196.0, 0
+  ];
 
   function startBgm() {
     if (bgmTimer) return;
@@ -330,43 +441,61 @@
     c.closePath();
   }
 
+  // --- OYUN SABİTLERİ & DURUMU ---
   const TOTAL_LEVELS = 20;
   const ARENA_SIZE = 2400;
   const HALF_ARENA = ARENA_SIZE / 2;
   const TILE_SIZE = 80;
 
   const FRUIT_TYPES = {
-    kiwi:   { name: "Kivi",     radius: 23, height: 14 },
-    roll:   { name: "Rulo",     radius: 24, height: 22 },
-    apple:  { name: "Elma",     radius: 26, height: 26 },
-    banana: { name: "Muz",      radius: 30, height: 22 },
-    orange: { name: "Portakal", radius: 32, height: 30 },
-    melon:  { name: "Karpuz",   radius: 42, height: 36 }
+    kiwi:   { name: "Kivi",     radius: 23, height: 14, minHole: 52, xp: 1 },
+    roll:   { name: "Rulo",     radius: 24, height: 22, minHole: 55, xp: 2 },
+    apple:  { name: "Elma",     radius: 26, height: 26, minHole: 58, xp: 2 },
+    banana: { name: "Muz",      radius: 30, height: 22, minHole: 64, xp: 3 },
+    orange: { name: "Portakal", radius: 32, height: 30, minHole: 68, xp: 3 },
+    melon:  { name: "Karpuz",   radius: 42, height: 36, minHole: 84, xp: 5 }
   };
+
+  const ALL_FRUIT_KEYS = ["kiwi", "roll", "apple", "banana", "orange", "melon"];
 
   let viewW = 390;
   let viewH = 844;
   let dpr = 1;
   let gameState = "SPLASH";
   let currentLevel = 1;
-  let timeLeft = 194;
+  let timeLeft = 195;
   let totalTarget = 42;
-  let eatenCount = 0;
+  let eatenTargetCount = 0;
+  let totalSwallowedInLevel = 0;
 
-  let hole = { x: 0, y: 120, vx: 0, vy: 0, radius: 72, sizeLevel: 1, xp: 0, xpToNext: 8, boostTimer: 0 };
+  let hole = {
+    x: 0,
+    y: 130,
+    vx: 0,
+    vy: 0,
+    radius: 72,
+    targetRadius: 72,
+    sizeLevel: 1,
+    xp: 0,
+    xpToNext: 10,
+    boostTimer: 0,
+    pulseTimer: 0
+  };
+
   let cupcakes = 3;
   let fruits = [];
   let popups = [];
-  let targets = { kiwi: 35, roll: 7 };
-  let targetOrder = ["kiwi", "roll"];
+  let particles = [];
+  let targets = {};
+  let targetOrder = [];
 
   const splashOrbitFruits = [
-    { type: "apple",  angle: 0.2, dist: 155, speed: 0.85, phase: 0.0 },
-    { type: "kiwi",   angle: 1.3, dist: 140, speed: 1.05, phase: 0.35 },
-    { type: "banana", angle: 2.3, dist: 170, speed: 0.78, phase: 0.65 },
-    { type: "orange", angle: 3.4, dist: 148, speed: 0.95, phase: 0.15 },
-    { type: "melon",  angle: 4.5, dist: 178, speed: 0.72, phase: 0.5 },
-    { type: "roll",   angle: 5.4, dist: 138, speed: 1.10, phase: 0.8 }
+    { type: "apple",  angle: 0.2, dist: 158, speed: 0.85, phase: 0.0 },
+    { type: "kiwi",   angle: 1.3, dist: 142, speed: 1.05, phase: 0.35 },
+    { type: "banana", angle: 2.3, dist: 172, speed: 0.78, phase: 0.65 },
+    { type: "orange", angle: 3.4, dist: 150, speed: 0.95, phase: 0.15 },
+    { type: "melon",  angle: 4.5, dist: 180, speed: 0.72, phase: 0.5 },
+    { type: "roll",   angle: 5.4, dist: 140, speed: 1.10, phase: 0.8 }
   ];
 
   const keys = Object.create(null);
@@ -376,8 +505,8 @@
 
   let hudButtons = {
     cupcake: { x: 54, y: 780, r: 35 },
-    pause: { x: 346, y: 780, r: 28 },
-    sound: { x: 346, y: 40, r: 22 }
+    pause:   { x: 346, y: 780, r: 28 },
+    sound:   { x: 346, y: 40, r: 22 }
   };
 
   function resizeCanvas() {
@@ -391,14 +520,15 @@
     const safeTop = 16;
     const bottomY = viewH - 48;
     hudButtons.cupcake = { x: 54, y: bottomY, r: 35 };
-    hudButtons.pause = { x: viewW - 44, y: bottomY, r: 28 };
-    hudButtons.sound = { x: viewW - 36, y: safeTop + 22, r: 22 };
+    hudButtons.pause   = { x: viewW - 44, y: bottomY, r: 28 };
+    hudButtons.sound   = { x: viewW - 36, y: safeTop + 22, r: 22 };
   }
 
   function buildLevel(levelNum) {
     currentLevel = Math.max(1, Math.min(TOTAL_LEVELS, levelNum));
     fruits = [];
     popups = [];
+    particles = [];
 
     hole.x = 0;
     hole.y = 140;
@@ -406,21 +536,41 @@
     hole.vy = 0;
     hole.sizeLevel = 1 + Math.floor((currentLevel - 1) / 5);
     hole.radius = 70 + (hole.sizeLevel - 1) * 14;
+    hole.targetRadius = hole.radius;
     hole.xp = 0;
-    hole.xpToNext = 7 + currentLevel * 2;
+    hole.xpToNext = 8 + currentLevel * 2;
     hole.boostTimer = 0;
+    hole.pulseTimer = 0;
 
-    timeLeft = Math.max(75, 205 - (currentLevel - 1) * 6);
+    timeLeft = Math.max(85, 210 - (currentLevel - 1) * 5);
 
-    const primaryType = currentLevel === 1 ? "kiwi" : (currentLevel % 2 === 0 ? "apple" : "kiwi");
-    const secondaryType = currentLevel === 1 ? "roll" : (currentLevel % 3 === 0 ? "orange" : "banana");
+    // 20 bölüm boyunca kademeli hedef çeşitliliği
+    const primaryType = ALL_FRUIT_KEYS[(currentLevel - 1) % 4];
+    const secondaryType = ALL_FRUIT_KEYS[(currentLevel) % 5 + 1];
+    const hasThird = currentLevel >= 6;
+    const tertiaryType = ALL_FRUIT_KEYS[(currentLevel + 2) % ALL_FRUIT_KEYS.length];
 
-    const primaryGoal = 28 + currentLevel * 7;
-    const secondaryGoal = 6 + currentLevel * 2;
-    targets = { [primaryType]: primaryGoal, [secondaryType]: secondaryGoal };
-    targetOrder = [primaryType, secondaryType];
-    totalTarget = primaryGoal + secondaryGoal;
-    eatenCount = 0;
+    const primaryGoal = 26 + currentLevel * 6;
+    const secondaryGoal = 8 + currentLevel * 2;
+    const tertiaryGoal = hasThird ? (4 + Math.floor(currentLevel * 0.8)) : 0;
+
+    targets = {};
+    targetOrder = [];
+    const addGoal = function (key, amount) {
+      if (!targets[key]) {
+        targets[key] = 0;
+        targetOrder.push(key);
+      }
+      targets[key] += amount;
+    };
+
+    addGoal(primaryType, primaryGoal);
+    addGoal(secondaryType, secondaryGoal);
+    if (hasThird && tertiaryGoal > 0) addGoal(tertiaryType, tertiaryGoal);
+
+    totalTarget = Object.values(targets).reduce(function (a, b) { return a + b; }, 0);
+    eatenTargetCount = 0;
+    totalSwallowedInLevel = 0;
 
     const addTower = function (cx, cy, type, tiers) {
       const def = FRUIT_TYPES[type] || FRUIT_TYPES.kiwi;
@@ -441,39 +591,52 @@
       }
     };
 
-    for (let i = 0; i < primaryGoal + 10; i++) {
-      const angle = i * 2.39996;
-      const dist = 150 + Math.sqrt(i) * 120;
-      const tx = Math.max(-HALF_ARENA + 120, Math.min(HALF_ARENA - 120, Math.cos(angle) * dist));
-      const ty = Math.max(-HALF_ARENA + 120, Math.min(HALF_ARENA - 120, Math.sin(angle) * dist - 140));
-      addTower(tx, ty, primaryType, i % 4 === 0 ? 3 : 1);
-    }
+    // Hedef meyve kulelerini sarmal ve katmanlı yerleştir
+    targetOrder.forEach(function (tKey, tIdx) {
+      const goalCount = targets[tKey];
+      const spawnTotal = goalCount + 12;
+      let spawned = 0;
+      let idx = 0;
+      while (spawned < spawnTotal) {
+        const tiers = (idx % 4 === 0 && spawned + 3 <= spawnTotal) ? 3 : ((idx % 2 === 0 && spawned + 2 <= spawnTotal) ? 2 : 1);
+        const angle = idx * 2.39996 + tIdx * 1.1;
+        const dist = 165 + tIdx * 75 + Math.sqrt(idx) * 128;
+        const tx = Math.max(-HALF_ARENA + 120, Math.min(HALF_ARENA - 120, Math.cos(angle) * dist));
+        const ty = Math.max(-HALF_ARENA + 120, Math.min(HALF_ARENA - 120, Math.sin(angle) * dist - 120));
+        if (Math.hypot(tx - hole.x, ty - hole.y) > 155) {
+          addTower(tx, ty, tKey, tiers);
+          spawned += tiers;
+        }
+        idx += 1;
+      }
+    });
 
-    for (let j = 0; j < secondaryGoal + 6; j++) {
-      const ang = (j / Math.max(1, secondaryGoal + 6)) * Math.PI * 2 + 0.5;
-      const rad = 320 + (j % 3) * 200;
-      addTower(Math.cos(ang) * rad, Math.sin(ang) * rad - 80, secondaryType, j % 3 === 0 ? 3 : 2);
-    }
-
-    const extraTypes = ["apple", "orange", "melon"];
-    const extraCount = 16 + currentLevel * 2;
-    for (let k = 0; k < extraCount; k++) {
-      const exType = extraTypes[k % extraTypes.length];
-      const ang = k * 1.15;
-      const dist = 450 + (k % 5) * 165;
-      const x = Math.cos(ang) * dist;
-      const y = Math.sin(ang) * dist;
-      if (Math.hypot(x - hole.x, y - hole.y) > 210) {
-        addTower(x, y, exType, exType === "melon" ? 2 : 3);
+    // Deliği büyütmek için ekstra büyük meyve kuleleri (Karpuz, Portakal, Elma vb.)
+    const fillerTypes = ["apple", "orange", "melon", "banana"];
+    const fillerClusters = 18 + currentLevel * 2;
+    for (let k = 0; k < fillerClusters; k++) {
+      const fType = fillerTypes[k % fillerTypes.length];
+      const ang = k * 1.18 + 0.4;
+      const dist = 360 + (k % 6) * 175;
+      const fx = Math.max(-HALF_ARENA + 140, Math.min(HALF_ARENA - 140, Math.cos(ang) * dist));
+      const fy = Math.max(-HALF_ARENA + 140, Math.min(HALF_ARENA - 140, Math.sin(ang) * dist));
+      if (Math.hypot(fx - hole.x, fy - hole.y) > 210) {
+        addTower(fx, fy, fType, fType === "melon" ? 2 : 3);
       }
     }
+  }
+
+  function hideAllModals() {
+    completeModal.classList.remove("active");
+    pauseModal.classList.remove("active");
+    timeUpModal.classList.remove("active");
   }
 
   function startGame(levelToStart) {
     gameState = "PLAYING";
     movePointerId = null;
     joystick.active = false;
-    if (completeModal) completeModal.classList.remove("active");
+    hideAllModals();
     if (splashEl) splashEl.style.display = "none";
     ensureAudio();
     startBgm();
@@ -486,14 +649,49 @@
     startGame(1);
   };
 
+  function openPauseModal() {
+    if (gameState !== "PLAYING") return;
+    gameState = "PAUSED";
+    movePointerId = null;
+    joystick.active = false;
+    pauseTitle.textContent = "BÖLÜM " + currentLevel + " / " + TOTAL_LEVELS;
+    pauseModal.classList.add("active");
+  }
+
+  function resumeGame() {
+    if (gameState !== "PAUSED") return;
+    hideAllModals();
+    gameState = "PLAYING";
+    lastFrameTime = performance.now();
+  }
+
+  function openTimeUpModal() {
+    gameState = "TIME_UP";
+    movePointerId = null;
+    joystick.active = false;
+    const rem = targetOrder.reduce(function (s, k) { return s + (targets[k] || 0); }, 0);
+    timeUpDesc.textContent = "Süre bitti! Geriye sadece " + rem + " hedef meyve kalmıştı.";
+    timeUpModal.classList.add("active");
+  }
+
   function openLevelComplete() {
     gameState = "LEVEL_COMPLETE";
+    movePointerId = null;
+    joystick.active = false;
     playLevelWinSound();
+    if (currentLevel % 3 === 0) cupcakes += 1;
+
     const nextNum = currentLevel < TOTAL_LEVELS ? currentLevel + 1 : 1;
-    completeTitle.textContent = "BÖLÜM " + currentLevel + " TAMAMLANDI!";
+    completeBadge.textContent = "BÖLÜM " + currentLevel + " / " + TOTAL_LEVELS;
+    completeTitle.textContent = currentLevel < TOTAL_LEVELS
+      ? "BÖLÜM " + currentLevel + " TAMAMLANDI!"
+      : "TEBRİKLER! MARATON BİTTİ!";
     completeDesc.textContent = currentLevel < TOTAL_LEVELS
-      ? "Tüm hedefler yutuldu! Kalan süre: " + Math.ceil(timeLeft) + " sn"
-      : "Tüm " + TOTAL_LEVELS + " bölümü başarıyla tamamladın!";
+      ? "Harika hız! Bir sonraki bölümde daha büyük kuleler seni bekliyor."
+      : "20 bölümün tamamını ustalıkla tamamladın!";
+    statTime.textContent = formatTime(timeLeft);
+    statSize.textContent = "Boyut " + hole.sizeLevel;
+    statEaten.textContent = String(totalSwallowedInLevel);
     nextLevelBtn.textContent = currentLevel < TOTAL_LEVELS
       ? "BÖLÜM " + nextNum + "'İ OYNA ▶"
       : "BÖLÜM 1'DEN YENİDEN OYNA ▶";
@@ -503,9 +701,34 @@
   function triggerCupcake() {
     if (gameState !== "PLAYING" || cupcakes <= 0) return;
     cupcakes -= 1;
-    hole.boostTimer = 5.5;
-    playCupcakeSound();
-    popups.push({ x: hole.x, y: hole.y - hole.radius - 16, text: "SÜPER ÇEKİM!", life: 1.1, maxLife: 1.1 });
+    hole.boostTimer = 6.0;
+    hole.pulseTimer = 0.6;
+    playBoostSound();
+    popups.push({
+      x: hole.x,
+      y: hole.y - hole.radius - 18,
+      text: "SÜPER ÇEKİM!",
+      color: "#ffd166",
+      life: 1.15,
+      maxLife: 1.15
+    });
+  }
+
+  function spawnSwallowParticles(x, y, color) {
+    for (let i = 0; i < 6; i++) {
+      const ang = (i / 6) * Math.PI * 2 + Math.random() * 0.5;
+      const spd = 45 + Math.random() * 75;
+      particles.push({
+        x: x,
+        y: y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 25,
+        r: 3.5 + Math.random() * 3,
+        color: color,
+        life: 0.45,
+        maxLife: 0.45
+      });
+    }
   }
 
   function formatTime(sec) {
@@ -532,11 +755,15 @@
 
     timeLeft = Math.max(0, timeLeft - dt);
     if (timeLeft <= 0) {
-      buildLevel(currentLevel);
+      openTimeUpModal();
       return;
     }
 
     if (hole.boostTimer > 0) hole.boostTimer = Math.max(0, hole.boostTimer - dt);
+    if (hole.pulseTimer > 0) hole.pulseTimer = Math.max(0, hole.pulseTimer - dt);
+
+    // Delik yarıçapı yumuşak büyüme animasyonu
+    hole.radius += (hole.targetRadius - hole.radius) * Math.min(1, dt * 10);
 
     let kx = 0, ky = 0;
     if (keys["ArrowLeft"] || keys["KeyA"]) kx -= 1;
@@ -563,7 +790,7 @@
       }
     }
 
-    const maxSpeed = hole.boostTimer > 0 ? 590 : 450;
+    const maxSpeed = hole.boostTimer > 0 ? 600 : 460;
     hole.vx += (inputX * maxSpeed - hole.vx) * Math.min(1, 14 * dt);
     hole.vy += (inputY * maxSpeed - hole.vy) * Math.min(1, 14 * dt);
     hole.x += hole.vx * dt;
@@ -575,7 +802,16 @@
     if (hole.y < -bound) { hole.y = -bound; hole.vy = 0; }
     if (hole.y > bound)  { hole.y = bound;  hole.vy = 0; }
 
-    const pullRadius = hole.radius * (hole.boostTimer > 0 ? 2.3 : 1.55);
+    const pullRadius = hole.radius * (hole.boostTimer > 0 ? 2.35 : 1.58);
+    const fruitColors = {
+      kiwi: "#8bc728",
+      roll: "#f5d7a3",
+      apple: "#ff4d5a",
+      banana: "#ffd014",
+      orange: "#ff8811",
+      melon: "#39a832"
+    };
+
     for (let i = 0; i < fruits.length; i++) {
       const f = fruits[i];
       if (f.state === "EATEN") continue;
@@ -583,9 +819,10 @@
       const dx = hole.x - f.x;
       const dy = hole.y - f.y;
       const dist = Math.hypot(dx, dy);
+      const canSwallow = hole.radius >= def.radius * 1.15 || hole.boostTimer > 0;
 
       if (f.state === "IDLE") {
-        if (dist < pullRadius + def.radius * 0.75) {
+        if (canSwallow && dist < pullRadius + def.radius * 0.75) {
           f.state = "TOPPLING";
           const len = Math.max(0.001, dist);
           f.tiltDirX = dx / len;
@@ -595,8 +832,8 @@
         const len = Math.max(0.001, dist);
         f.tiltDirX = dx / len;
         f.tiltDirY = dy / len;
-        f.tilt = Math.min(1.3, f.tilt + dt * 6.0);
-        const pullSpeed = (hole.boostTimer > 0 ? 360 : 240) + (1 - Math.min(1, dist / (pullRadius + 40))) * 160;
+        f.tilt = Math.min(1.3, f.tilt + dt * 6.2);
+        const pullSpeed = (hole.boostTimer > 0 ? 370 : 250) + (1 - Math.min(1, dist / (pullRadius + 40))) * 165;
         f.x += f.tiltDirX * pullSpeed * dt;
         f.y += f.tiltDirY * pullSpeed * dt;
         if (dist < hole.radius * 0.88) {
@@ -604,30 +841,53 @@
           f.fallProgress = 0;
         }
       } else if (f.state === "FALLING") {
-        f.fallProgress += dt * 4.5;
-        f.x += (hole.x - f.x) * Math.min(1, dt * 12);
-        f.y += (hole.y - f.y) * Math.min(1, dt * 12);
-        f.z = Math.max(-46, f.z - dt * 130);
+        f.fallProgress += dt * 4.6;
+        f.x += (hole.x - f.x) * Math.min(1, dt * 13);
+        f.y += (hole.y - f.y) * Math.min(1, dt * 13);
+        f.z = Math.max(-46, f.z - dt * 135);
         f.tilt = Math.min(1.55, f.tilt + dt * 4.5);
         f.scale = Math.max(0.15, 1 - f.fallProgress * 0.82);
 
         if (f.fallProgress >= 1) {
           f.state = "EATEN";
-          eatenCount += 1;
-          hole.xp += 1;
-          playSwallowSound();
+          totalSwallowedInLevel += 1;
+          hole.xp += def.xp;
+          hole.pulseTimer = 0.22;
+
+          const isTarget = targets[f.type] !== undefined && targets[f.type] > 0;
+          playSwallowSound(isTarget);
+          spawnSwallowParticles(hole.x, hole.y, fruitColors[f.type] || "#ffffff");
+
+          if (isTarget) {
+            targets[f.type] -= 1;
+            eatenTargetCount += 1;
+          }
 
           if (hole.xp >= hole.xpToNext) {
             hole.xp -= hole.xpToNext;
             hole.sizeLevel += 1;
-            hole.xpToNext = Math.round(hole.xpToNext * 1.28) + 2;
-            hole.radius = Math.min(165, hole.radius + 14);
+            hole.xpToNext = Math.round(hole.xpToNext * 1.28) + 3;
+            hole.targetRadius = Math.min(175, hole.targetRadius + 14);
+            hole.pulseTimer = 0.55;
             playSizeUpSound();
+            popups.push({
+              x: hole.x,
+              y: hole.y - hole.radius - 14,
+              text: "BOYUT " + hole.sizeLevel + "!",
+              color: "#7ee8fa",
+              life: 0.95,
+              maxLife: 0.95
+            });
+          } else {
+            popups.push({
+              x: f.x + (Math.random() - 0.5) * 24,
+              y: f.y - 16,
+              text: isTarget ? "+1" : "+" + def.xp + " XP",
+              color: isTarget ? "#ffffff" : "#ffe066",
+              life: 0.72,
+              maxLife: 0.72
+            });
           }
-
-          if (targets[f.type] !== undefined && targets[f.type] > 0) targets[f.type] -= 1;
-
-          popups.push({ x: f.x + (Math.random() - 0.5) * 24, y: f.y - 18, text: "+1", life: 0.75, maxLife: 0.75 });
 
           const remaining = targetOrder.reduce(function (sum, key) { return sum + (targets[key] || 0); }, 0);
           if (remaining <= 0) {
@@ -640,12 +900,22 @@
 
     for (let p = popups.length - 1; p >= 0; p--) {
       popups[p].life -= dt;
-      popups[p].y -= dt * 52;
+      popups[p].y -= dt * 54;
       if (popups[p].life <= 0) popups.splice(p, 1);
+    }
+
+    for (let pt = particles.length - 1; pt >= 0; pt--) {
+      const part = particles[pt];
+      part.life -= dt;
+      part.x += part.vx * dt;
+      part.y += part.vy * dt;
+      part.vy += 120 * dt;
+      if (part.life <= 0) particles.splice(pt, 1);
     }
   }
 
   function drawArenaAndFruits(camX, camY) {
+    // Açık mavi deniz arka planı
     const seaGrad = ctx.createLinearGradient(0, 0, 0, viewH);
     seaGrad.addColorStop(0, "#4ec5ff");
     seaGrad.addColorStop(0.5, "#32aef5");
@@ -653,6 +923,7 @@
     ctx.fillStyle = seaGrad;
     ctx.fillRect(0, 0, viewW, viewH);
 
+    // Deniz dalga çizgileri
     const waveTile = 140;
     const waveOffset = Math.sin(performance.now() * 0.0018) * 14;
     const wStartX = Math.floor((camX - viewW * 0.6) / waveTile) * waveTile;
@@ -660,7 +931,7 @@
     const wStartY = Math.floor((camY - viewH * 0.6) / waveTile) * waveTile;
     const wEndY = Math.ceil((camY + viewH * 0.6) / waveTile) * waveTile;
 
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.24)";
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.25)";
     ctx.lineWidth = 3;
     ctx.lineCap = "round";
     for (let wx = wStartX; wx <= wEndX; wx += waveTile) {
@@ -682,125 +953,6 @@
     const arenaScreenX = -HALF_ARENA - camX + viewW * 0.5;
     const arenaScreenY = -HALF_ARENA - camY + viewH * 0.5;
 
-    ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
-    drawRoundRectPath(ctx, arenaScreenX - 18, arenaScreenY - 18, ARENA_SIZE + 36, ARENA_SIZE + 36, 28);
-    ctx.fill();
-
-    ctx.fillStyle = "#d982a6";
-    drawRoundRectPath(ctx, arenaScreenX - 6, arenaScreenY - 4, ARENA_SIZE + 12, ARENA_SIZE + 18, 18);
-    ctx.fill();
-
-    const minCol = Math.max(0, Math.floor((camX - viewW * 0.6 + HALF_ARENA) / TILE_SIZE));
-    const maxCol = Math.min(Math.floor(ARENA_SIZE / TILE_SIZE) - 1, Math.ceil((camX + viewW * 0.6 + HALF_ARENA) / TILE_SIZE));
-    const minRow = Math.max(0, Math.floor((camY - viewH * 0.6 + HALF_ARENA) / TILE_SIZE));
-    const maxRow = Math.min(Math.floor(ARENA_SIZE / TILE_SIZE) - 1, Math.ceil((camY + viewH * 0.6 + HALF_ARENA) / TILE_SIZE));
-
-    for (let r = minRow; r <= maxRow; r++) {
-      for (let c = minCol; c <= maxCol; c++) {
-        ctx.fillStyle = ((r + c) & 1) === 0 ? "#ffffff" : "#ffd6e7";
-        ctx.fillRect(arenaScreenX + c * TILE_SIZE, arenaScreenY + r * TILE_SIZE, TILE_SIZE + 1, TILE_SIZE + 1);
-      }
-    }
-
-    ctx.strokeStyle = "#f29ec0";
-    ctx.lineWidth = 6;
-    ctx.strokeRect(arenaScreenX, arenaScreenY, ARENA_SIZE, ARENA_SIZE);
-
-    const visibleFruits = [];
-    for (let i = 0; i < fruits.length; i++) {
-      const f = fruits[i];
-      if (f.state === "EATEN") continue;
-      const sx = f.x - camX + viewW * 0.5;
-      const sy = f.y - camY + viewH * 0.5;
-      if (sx < -120 || sx > viewW + 120 || sy < -140 || sy > viewH + 140) continue;
-      visibleFruits.push({ f: f, sx: sx, sy: sy });
-    }
-
-    visibleFruits.sort(function (a, b) { return (a.f.y + a.f.z * 0.45) - (b.f.y + b.f.z * 0.45); });
-
-    const holeSX = hole.x - camX + viewW * 0.5;
-    const holeSY = hole.y - camY + viewH * 0.5;
-
-    for (let i = 0; i < visibleFruits.length; i++) {
-      if (visibleFruits[i].f.state !== "FALLING") {
-        drawSingleFruit(visibleFruits[i].f, visibleFruits[i].sx, visibleFruits[i].sy, false, holeSX, holeSY, hole.radius);
-      }
-    }
-
-    drawBlackHole(holeSX, holeSY, gameState === "PLAYING");
-
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(holeSX, holeSY, hole.radius * 0.96, 0, Math.PI * 2);
-    ctx.clip();
-    for (let i = 0; i < visibleFruits.length; i++) {
-      if (visibleFruits[i].f.state === "FALLING") {
-        drawSingleFruit(visibleFruits[i].f, visibleFruits[i].sx, visibleFruits[i].sy, true, holeSX, holeSY, hole.radius);
-      }
-    }
-    ctx.restore();
-
-    for (let p = 0; p < popups.length; p++) {
-      const pop = popups[p];
-      const px = pop.x - camX + viewW * 0.5;
-      const py = pop.y - camY + viewH * 0.5;
-      ctx.save();
-      ctx.globalAlpha = Math.max(0, Math.min(1, pop.life / (pop.maxLife * 0.4)));
-      ctx.font = "900 24px -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.textAlign = "center";
-      ctx.lineWidth = 5;
-      ctx.strokeStyle = "#182032";
-      ctx.strokeText(pop.text, px, py);
-      ctx.fillStyle = "#ffffff";
-      ctx.fillText(pop.text, px, py);
-      ctx.restore();
-    }
-  }
-
-  function drawSplashShowcase() {
-    const cx = viewW * 0.5;
-    const cy = viewH * 0.52;
-    const showcaseR = Math.min(90, Math.max(70, viewW * 0.2));
-
-    const auraGrad = ctx.createRadialGradient(cx, cy, showcaseR * 0.85, cx, cy, showcaseR * 1.65);
-    auraGrad.addColorStop(0, "rgba(84, 232, 255, 0.45)");
-    auraGrad.addColorStop(0.55, "rgba(255, 190, 11, 0.22)");
-    auraGrad.addColorStop(1, "rgba(84, 232, 255, 0)");
-    ctx.fillStyle = auraGrad;
-    ctx.beginPath();
-    ctx.arc(cx, cy, showcaseR * 1.65, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.fillStyle = "#121722";
-    ctx.beginPath();
-    ctx.arc(cx, cy, showcaseR + 10, 0, Math.PI * 2);
-    ctx.fill();
-
-    const rimGrad = ctx.createLinearGradient(cx - showcaseR, cy - showcaseR, cx + showcaseR, cy + showcaseR);
-    rimGrad.addColorStop(0, "#ffffff");
-    rimGrad.addColorStop(0.5, "#b7c2d0");
-    rimGrad.addColorStop(1, "#6c7a8e");
-    ctx.fillStyle = rimGrad;
-    ctx.beginPath();
-    ctx.arc(cx, cy, showcaseR + 4, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.lineWidth = 3.5;
-    ctx.strokeStyle = "#121722";
-    ctx.stroke();
-
-    ctx.fillStyle = "#051420";
-    ctx.beginPath();
-    ctx.arc(cx, cy, showcaseR * 0.9, 0, Math.PI * 2);
-    ctx.fill();
-
-    for (let i = 0; i < splashOrbitFruits.length; i++) {
-      const item = splashOrbitFruits[i];
-      const ease = item.phase * item.phase;
-      const curDist = item.dist * (1 - ease * 0.85);
-      const curAng = item.angle + item.phase * 1.4;
-      const fx = cx + Math.cos(curAng) * curDist;
-      const fy = cy + Math.sin(curAng) * curDist * 0.82;
-      const fakeFruit = {
-        type: item.type,
-        z: (1 - ease) * 18,
-        rot
+    // Platform su köpüğü ve pembe 3D kaide kenarlığı
+    ctx.fillStyle = "rgba(255, 255, 255, 0.58)";
+    drawRoundRectPath(ctx, arenaScreenX - 18, arenaScreenY - 18, ARENA_SIZE + 36, ARENA_SIZE +

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>All in Hole - Meyve Kuleleri</title>
+<title>ALL in HOLE - Meyve Kuleleri</title>
 <style>
   * {
     box-sizing: border-box;
@@ -19,7 +19,7 @@
     height: 100%;
     min-height: 100vh;
     overflow: hidden;
-    background: #88d63b;
+    background: #3bb6f6;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
   #gameCanvas {
@@ -42,72 +42,131 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    padding: 20px;
-    background: radial-gradient(circle at 50% 35%, #56ccf2 0%, #2f80ed 58%, #1c3f8a 100%);
+    justify-content: space-between;
+    padding: max(32px, env(safe-area-inset-top)) 20px max(42px, env(safe-area-inset-bottom));
+    background: radial-gradient(circle at 50% 50%, rgba(14, 38, 74, 0.14) 0%, rgba(11, 29, 60, 0.56) 100%);
+    pointer-events: auto;
     touch-action: manipulation;
   }
   body.game-started #splash,
   #splash:target {
     display: none !important;
   }
-  .splash-card {
-    width: min(420px, 92vw);
-    background: rgba(255, 255, 255, 0.96);
-    border: 4px solid #1b2234;
-    border-radius: 28px;
-    padding: 26px 22px 24px;
-    text-align: center;
-    box-shadow: 0 12px 0 rgba(20, 28, 48, 0.28), 0 22px 40px rgba(0, 0, 0, 0.28);
-  }
-  .logo-badge {
-    display: inline-block;
-    background: linear-gradient(180deg, #ffde3b 0%, #ff8c00 100%);
-    color: #fff;
-    font-weight: 900;
-    font-size: clamp(28px, 7vw, 40px);
-    letter-spacing: 1px;
-    padding: 8px 20px;
-    border-radius: 18px;
-    border: 4px solid #1b2234;
-    text-shadow: 0 3px 0 #1b2234, 0 0 12px rgba(255, 225, 90, 0.7);
-    box-shadow: 0 6px 0 #1b2234;
-    margin-bottom: 12px;
-  }
-  .splash-sub {
-    margin: 0 0 18px;
-    color: #263148;
-    font-size: 15px;
-    font-weight: 700;
-  }
-  .fruit-strip {
+  .hero-header {
     display: flex;
-    justify-content: center;
-    gap: 10px;
-    margin-bottom: 22px;
-    font-size: 28px;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-top: 2vh;
+  }
+  .season-pill {
+    display: inline-block;
+    background: rgba(17, 29, 54, 0.85);
+    color: #7ee8fa;
+    border: 2.5px solid #35d0ff;
+    border-radius: 999px;
+    padding: 5px 16px;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+  }
+  .game-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 0.92;
+  }
+  .logo-top {
+    font-size: clamp(34px, 9vw, 48px);
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #ffffff;
+    -webkit-text-stroke: 3px #182238;
+    paint-order: stroke fill;
+    text-shadow: 0 5px 0 #182238, 0 10px 20px rgba(0, 0, 0, 0.35);
+  }
+  .logo-top span {
+    color: #54e8ff;
+    font-style: italic;
+    margin: 0 4px;
+  }
+  .logo-bottom {
+    font-size: clamp(58px, 16vw, 84px);
+    font-weight: 900;
+    letter-spacing: 3px;
+    background: linear-gradient(180deg, #fff36b 0%, #ffb703 52%, #fb6500 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 4px #182238;
+    paint-order: stroke fill;
+    filter: drop-shadow(0 7px 0 #182238) drop-shadow(0 14px 24px rgba(0, 0, 0, 0.4));
+    margin-top: 2px;
+  }
+  .hero-center-spacer {
+    flex: 1;
+    width: 100%;
+    pointer-events: none;
+  }
+  .hero-footer {
+    width: min(340px, 86vw);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  @keyframes pulsePlay {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.045); }
   }
   .play-link-btn {
-    display: block;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
     width: 100%;
     text-decoration: none;
-    border: 4px solid #1b2234;
-    border-radius: 20px;
-    background: linear-gradient(180deg, #74e32b 0%, #37a80e 100%);
+    border: 4px solid #152218;
+    border-radius: 26px;
+    background: linear-gradient(180deg, #8ef538 0%, #4ec916 55%, #2e9908 100%);
     color: #ffffff;
-    font-size: 24px;
+    font-size: clamp(24px, 6.5vw, 30px);
     font-weight: 900;
-    letter-spacing: 0.6px;
-    padding: 15px 24px;
+    letter-spacing: 1px;
+    padding: 18px 28px;
     cursor: pointer;
-    text-shadow: 0 2px 0 #1b2234;
-    box-shadow: 0 7px 0 #1b2234;
-    transition: transform 0.08s ease;
+    -webkit-text-stroke: 2px #152218;
+    paint-order: stroke fill;
+    text-shadow: 0 3px 0 #152218;
+    box-shadow:
+      inset 0 4px 0 rgba(255, 255, 255, 0.55),
+      0 8px 0 #152218,
+      0 16px 28px rgba(0, 0, 0, 0.38);
+    animation: pulsePlay 1.8s ease-in-out infinite;
     touch-action: manipulation;
   }
   .play-link-btn:active {
-    transform: translateY(5px);
-    box-shadow: 0 2px 0 #1b2234;
+    animation: none;
+    transform: translateY(6px);
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, 0.4),
+      0 2px 0 #152218,
+      0 6px 12px rgba(0, 0, 0, 0.3);
+  }
+  .hero-hint {
+    margin: 0;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    text-shadow: 0 2px 4px rgba(10, 22, 46, 0.85);
+    background: rgba(14, 28, 56, 0.55);
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
   }
   #levelCompleteModal {
     position: fixed;
@@ -120,7 +179,7 @@
     align-items: center;
     justify-content: center;
     padding: 20px;
-    background: rgba(14, 20, 36, 0.58);
+    background: rgba(14, 20, 36, 0.62);
     touch-action: manipulation;
   }
   #levelCompleteModal.active {
@@ -171,13 +230,19 @@
 <canvas id="gameCanvas"></canvas>
 
 <div id="splash">
-  <div class="splash-card">
-    <div class="logo-badge">ALL in HOLE</div>
-    <p class="splash-sub">Meyve kulelerini devir, Boyutunu büyüt ve hedefi tamamla!</p>
-    <div class="fruit-strip" aria-hidden="true">
-      <span>🍎</span><span>🥝</span><span>🍌</span><span>🍊</span><span>🍉</span>
+  <div class="hero-header">
+    <div class="season-pill">20 BÖLÜMLÜK MEYVE MARATONU</div>
+    <div class="game-logo">
+      <div class="logo-top">ALL<span>in</span></div>
+      <div class="logo-bottom">HOLE</div>
     </div>
-    <a id="playBtn" class="play-link-btn" href="#oyun-basladi" role="button">HEMEN OYNA ▶</a>
+  </div>
+
+  <div class="hero-center-spacer"></div>
+
+  <div class="hero-footer">
+    <a id="playBtn" class="play-link-btn" href="#oyun-basladi" role="button">OYNA ▶</a>
+    <p class="hero-hint">Parmağını kaydır • Deliği büyüt • Hedefi yut</p>
   </div>
 </div>
 
@@ -201,6 +266,130 @@
   const completeTitle = document.getElementById("completeTitle");
   const completeDesc = document.getElementById("completeDesc");
   const nextLevelBtn = document.getElementById("nextLevelBtn");
+
+  // --- Web Audio API Ses ve Müzik Motoru ---
+  let audioCtx = null;
+  let soundMuted = false;
+  let bgmTimer = null;
+  let bgmStep = 0;
+  let comboPitchStep = 0;
+  let lastSwallowTime = 0;
+
+  function ensureAudio() {
+    if (soundMuted) return null;
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  }
+
+  function playNote(freq, duration, type, volume, delay, slideToFreq) {
+    const ac = ensureAudio();
+    if (!ac || soundMuted) return;
+    const now = ac.currentTime + (delay || 0);
+    const osc = ac.createOscillator();
+    const gain = ac.createGain();
+    osc.type = type || "sine";
+    osc.frequency.setValueAtTime(freq, now);
+    if (slideToFreq) {
+      osc.frequency.exponentialRampToValueAtTime(Math.max(20, slideToFreq), now + duration);
+    }
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(volume || 0.12, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    osc.connect(gain);
+    gain.connect(ac.destination);
+    osc.start(now);
+    osc.stop(now + duration + 0.02);
+  }
+
+  function playSwallowSound() {
+    if (soundMuted) return;
+    const now = performance.now();
+    if (now - lastSwallowTime < 550) {
+      comboPitchStep = Math.min(10, comboPitchStep + 1);
+    } else {
+      comboPitchStep = 0;
+    }
+    lastSwallowTime = now;
+
+    const semitoneRatio = Math.pow(2, comboPitchStep / 12);
+    const baseFreq = 260 * semitoneRatio;
+    playNote(baseFreq * 1.4, 0.11, "triangle", 0.16, 0, baseFreq * 0.55);
+    playNote(baseFreq * 2.0, 0.08, "sine", 0.09, 0.02, baseFreq * 2.4);
+  }
+
+  function playSizeUpSound() {
+    if (soundMuted) return;
+    const notes = [392, 493.88, 587.33, 783.99];
+    for (let i = 0; i < notes.length; i++) {
+      playNote(notes[i], 0.14, "triangle", 0.15, i * 0.055);
+    }
+  }
+
+  function playCupcakeSound() {
+    if (soundMuted) return;
+    playNote(330, 0.35, "sawtooth", 0.11, 0, 880);
+    playNote(660, 0.25, "sine", 0.12, 0.08, 1120);
+  }
+
+  function playLevelWinSound() {
+    if (soundMuted) return;
+    const melody = [523.25, 659.25, 783.99, 1046.5];
+    for (let i = 0; i < melody.length; i++) {
+      playNote(melody[i], 0.22, "triangle", 0.17, i * 0.09);
+    }
+  }
+
+  const BGM_LEAD = [
+    523.25, 0, 659.25, 587.33, 523.25, 0, 392.00, 0,
+    440.00, 0, 523.25, 659.25, 587.33, 0, 493.88, 0,
+    523.25, 0, 659.25, 783.99, 659.25, 0, 523.25, 0,
+    587.33, 493.88, 392.00, 493.88, 523.25, 0, 0, 0
+  ];
+  const BGM_BASS = [
+    130.81, 0, 196.00, 0, 130.81, 0, 196.00, 0,
+    174.61, 0, 220.00, 0, 196.00, 0, 246.94, 0,
+    130.81, 0, 196.00, 0, 164.81, 0, 196.00, 0,
+    196.00, 0, 246.94, 0, 130.81, 0, 196.00, 0
+  ];
+
+  function startBgm() {
+    if (bgmTimer) return;
+    ensureAudio();
+    bgmTimer = setInterval(function () {
+      if (soundMuted || gameState !== "PLAYING") return;
+      const idx = bgmStep % BGM_LEAD.length;
+      const leadFreq = BGM_LEAD[idx];
+      const bassFreq = BGM_BASS[idx];
+      if (leadFreq > 0) {
+        playNote(leadFreq, 0.16, "triangle", 0.055, 0);
+      }
+      if (bassFreq > 0) {
+        playNote(bassFreq, 0.19, "sine", 0.07, 0);
+      }
+      bgmStep += 1;
+    }, 185);
+  }
+
+  function stopBgm() {
+    if (bgmTimer) {
+      clearInterval(bgmTimer);
+      bgmTimer = null;
+    }
+  }
+
+  function toggleSound() {
+    soundMuted = !soundMuted;
+    if (!soundMuted) {
+      ensureAudio();
+      if (gameState === "PLAYING") startBgm();
+    }
+  }
 
   function drawRoundRectPath(c, x, y, w, h, r) {
     const rad = Math.max(0, Math.min(r, w * 0.5, h * 0.5));
@@ -227,12 +416,12 @@
   const TILE_SIZE = 80;
 
   const FRUIT_TYPES = {
-    kiwi:   { name: "Kivi",     radius: 22, height: 15, fill: "#86b831", inner: "#d8ef8b", core: "#f7fae6", rim: "#5b3b1e" },
-    roll:   { name: "Rulo",     radius: 24, height: 22, fill: "#efe1c3", inner: "#fff9ec", core: "#d8c39b", rim: "#8a6d46" },
-    apple:  { name: "Elma",     radius: 26, height: 24, fill: "#e62e3d", inner: "#ff6b6b", core: "#fff0c2", rim: "#691119" },
-    banana: { name: "Muz",      radius: 30, height: 22, fill: "#ffd524", inner: "#ffe975", core: "#fff7bf", rim: "#7c5a09" },
-    orange: { name: "Portakal", radius: 34, height: 28, fill: "#ff851b", inner: "#ffb35c", core: "#ffe4b5", rim: "#7d3606" },
-    melon:  { name: "Karpuz",   radius: 44, height: 34, fill: "#2e9e38", inner: "#65cf53", core: "#ff4b64", rim: "#164d1c" }
+    kiwi:   { name: "Kivi",     radius: 23, height: 14 },
+    roll:   { name: "Rulo",     radius: 24, height: 22 },
+    apple:  { name: "Elma",     radius: 26, height: 26 },
+    banana: { name: "Muz",      radius: 30, height: 22 },
+    orange: { name: "Portakal", radius: 32, height: 30 },
+    melon:  { name: "Karpuz",   radius: 42, height: 36 }
   };
 
   let viewW = 390;
@@ -263,6 +452,16 @@
   let targets = { kiwi: 35, roll: 7 };
   let targetOrder = ["kiwi", "roll"];
 
+  // Kapak ekranındaki canlı çekim gösterisi için dekoratif meyveler
+  const splashOrbitFruits = [
+    { type: "apple",  angle: 0.2,  dist: 155, speed: 0.85, phase: 0.0 },
+    { type: "kiwi",   angle: 1.3,  dist: 140, speed: 1.05, phase: 0.35 },
+    { type: "banana", angle: 2.3,  dist: 170, speed: 0.78, phase: 0.65 },
+    { type: "orange", angle: 3.4,  dist: 148, speed: 0.95, phase: 0.15 },
+    { type: "melon",  angle: 4.5,  dist: 178, speed: 0.72, phase: 0.5 },
+    { type: "roll",   angle: 5.4,  dist: 138, speed: 1.10, phase: 0.8 }
+  ];
+
   const keys = Object.create(null);
   let movePointerId = null;
   let joystick = { active: false, originX: 0, originY: 0, curX: 0, curY: 0 };
@@ -271,7 +470,8 @@
 
   let hudButtons = {
     cupcake: { x: 54, y: 780, r: 35 },
-    pause: { x: 346, y: 780, r: 28 }
+    pause: { x: 346, y: 780, r: 28 },
+    sound: { x: 346, y: 40, r: 22 }
   };
 
   function resizeCanvas() {
@@ -285,10 +485,12 @@
     canvas.height = Math.round(viewH * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
+    const safeTop = Math.max(14, (window.visualViewport ? window.visualViewport.offsetTop : 0) + 14);
     const vvOffset = window.visualViewport ? Math.max(0, window.innerHeight - window.visualViewport.height) : 0;
     const bottomY = viewH - Math.max(46, vvOffset + 46);
     hudButtons.cupcake = { x: 54, y: bottomY, r: 35 };
     hudButtons.pause = { x: viewW - 44, y: bottomY, r: 28 };
+    hudButtons.sound = { x: viewW - 36, y: safeTop + 22, r: 22 };
   }
 
   function buildLevel(levelNum) {
@@ -327,9 +529,10 @@
         fruits.push({
           id: fruits.length + 1,
           type: type,
-          x: cx,
+          x: cx + (t % 2 === 0 ? 0 : 1.5),
           y: cy,
-          z: t * (def.height - 3),
+          z: t * (def.height * 0.72),
+          rot: ((cx * 0.03 + cy * 0.02 + t * 0.7) % (Math.PI * 2)),
           tilt: 0,
           tiltDirX: 0,
           tiltDirY: 0,
@@ -381,6 +584,8 @@
     if (splashEl) {
       splashEl.style.display = "none";
     }
+    ensureAudio();
+    startBgm();
     buildLevel(levelToStart || currentLevel || 1);
     resizeCanvas();
     lastFrameTime = performance.now();
@@ -392,6 +597,7 @@
 
   function openLevelComplete() {
     gameState = "LEVEL_COMPLETE";
+    playLevelWinSound();
     const nextNum = currentLevel < TOTAL_LEVELS ? currentLevel + 1 : 1;
     completeTitle.textContent = "BÖLÜM " + currentLevel + " TAMAMLANDI!";
     completeDesc.textContent = currentLevel < TOTAL_LEVELS
@@ -407,6 +613,7 @@
     if (gameState !== "PLAYING" || cupcakes <= 0) return;
     cupcakes -= 1;
     hole.boostTimer = 5.5;
+    playCupcakeSound();
     popups.push({
       x: hole.x,
       y: hole.y - hole.radius - 16,
@@ -424,6 +631,18 @@
   }
 
   function update(dt) {
+    if (gameState === "SPLASH") {
+      for (let i = 0; i < splashOrbitFruits.length; i++) {
+        const item = splashOrbitFruits[i];
+        item.phase += dt * 0.62 * item.speed;
+        if (item.phase >= 1) {
+          item.phase -= 1;
+          item.angle += 1.35;
+        }
+      }
+      return;
+    }
+
     if (gameState !== "PLAYING") return;
 
     timeLeft = Math.max(0, timeLeft - dt);
@@ -483,7 +702,6 @@
     if (hole.y < -bound) { hole.y = -bound; hole.vy = 0; }
     if (hole.y > bound)  { hole.y = bound;  hole.vy = 0; }
 
-    // Tüm nesneleri çekme ve deliğe düşürme fiziği
     const pullRadius = hole.radius * (hole.boostTimer > 0 ? 2.3 : 1.55);
     for (let i = 0; i < fruits.length; i++) {
       const f = fruits[i];
@@ -524,593 +742,4 @@
         f.scale = Math.max(0.15, 1 - f.fallProgress * 0.82);
 
         if (f.fallProgress >= 1) {
-          f.state = "EATEN";
-          eatenCount += 1;
-          hole.xp += 1;
-          if (hole.xp >= hole.xpToNext) {
-            hole.xp -= hole.xpToNext;
-            hole.sizeLevel += 1;
-            hole.xpToNext = Math.round(hole.xpToNext * 1.28) + 2;
-            hole.radius = Math.min(165, hole.radius + 14);
-          }
-
-          if (targets[f.type] !== undefined && targets[f.type] > 0) {
-            targets[f.type] -= 1;
-          }
-
-          popups.push({
-            x: f.x + (Math.random() - 0.5) * 24,
-            y: f.y - 18,
-            text: "+1",
-            life: 0.75,
-            maxLife: 0.75
-          });
-
-          const remaining = targetOrder.reduce((sum, key) => sum + (targets[key] || 0), 0);
-          if (remaining <= 0) {
-            openLevelComplete();
-            return;
-          }
-        }
-      }
-    }
-
-    for (let p = popups.length - 1; p >= 0; p--) {
-      popups[p].life -= dt;
-      popups[p].y -= dt * 52;
-      if (popups[p].life <= 0) {
-        popups.splice(p, 1);
-      }
-    }
-  }
-
-  function drawArenaAndFruits(camX, camY) {
-    // Dış dama zemin
-    const bgStartX = Math.floor((camX - viewW * 0.6) / TILE_SIZE) * TILE_SIZE;
-    const bgEndX = Math.ceil((camX + viewW * 0.6) / TILE_SIZE) * TILE_SIZE;
-    const bgStartY = Math.floor((camY - viewH * 0.6) / TILE_SIZE) * TILE_SIZE;
-    const bgEndY = Math.ceil((camY + viewH * 0.6) / TILE_SIZE) * TILE_SIZE;
-
-    for (let gx = bgStartX; gx <= bgEndX; gx += TILE_SIZE) {
-      for (let gy = bgStartY; gy <= bgEndY; gy += TILE_SIZE) {
-        const ix = Math.floor(gx / TILE_SIZE);
-        const iy = Math.floor(gy / TILE_SIZE);
-        ctx.fillStyle = ((ix + iy) & 1) === 0 ? "#88d63b" : "#78c62d";
-        const sx = gx - camX + viewW * 0.5;
-        const sy = gy - camY + viewH * 0.5;
-        ctx.fillRect(sx, sy, TILE_SIZE + 1, TILE_SIZE + 1);
-      }
-    }
-
-    // Oyun alanı dama karoları
-    const arenaScreenX = -HALF_ARENA - camX + viewW * 0.5;
-    const arenaScreenY = -HALF_ARENA - camY + viewH * 0.5;
-
-    const minCol = Math.max(0, Math.floor((camX - viewW * 0.6 + HALF_ARENA) / TILE_SIZE));
-    const maxCol = Math.min(Math.floor(ARENA_SIZE / TILE_SIZE) - 1, Math.ceil((camX + viewW * 0.6 + HALF_ARENA) / TILE_SIZE));
-    const minRow = Math.max(0, Math.floor((camY - viewH * 0.6 + HALF_ARENA) / TILE_SIZE));
-    const maxRow = Math.min(Math.floor(ARENA_SIZE / TILE_SIZE) - 1, Math.ceil((camY + viewH * 0.6 + HALF_ARENA) / TILE_SIZE));
-
-    for (let r = minRow; r <= maxRow; r++) {
-      for (let c = minCol; c <= maxCol; c++) {
-        ctx.fillStyle = ((r + c) & 1) === 0 ? "#f6e09c" : "#e8c876";
-        const tx = arenaScreenX + c * TILE_SIZE;
-        const ty = arenaScreenY + r * TILE_SIZE;
-        ctx.fillRect(tx, ty, TILE_SIZE + 1, TILE_SIZE + 1);
-      }
-    }
-
-    ctx.strokeStyle = "#b99345";
-    ctx.lineWidth = 6;
-    ctx.strokeRect(arenaScreenX, arenaScreenY, ARENA_SIZE, ARENA_SIZE);
-
-    const visibleFruits = [];
-    for (let i = 0; i < fruits.length; i++) {
-      const f = fruits[i];
-      if (f.state === "EATEN") continue;
-      const sx = f.x - camX + viewW * 0.5;
-      const sy = f.y - camY + viewH * 0.5;
-      if (sx < -120 || sx > viewW + 120 || sy < -140 || sy > viewH + 140) continue;
-      visibleFruits.push({ f: f, sx: sx, sy: sy });
-    }
-
-    visibleFruits.sort((a, b) => (a.f.y + a.f.z * 0.35) - (b.f.y + b.f.z * 0.35));
-
-    const holeSX = hole.x - camX + viewW * 0.5;
-    const holeSY = hole.y - camY + viewH * 0.5;
-
-    for (let i = 0; i < visibleFruits.length; i++) {
-      const item = visibleFruits[i];
-      if (item.f.state === "FALLING") continue;
-      drawSingleFruit(item.f, item.sx, item.sy, false, holeSX, holeSY, hole.radius);
-    }
-
-    drawBlackHole(holeSX, holeSY);
-
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(holeSX, holeSY, hole.radius * 0.96, 0, Math.PI * 2);
-    ctx.clip();
-    for (let i = 0; i < visibleFruits.length; i++) {
-      const item = visibleFruits[i];
-      if (item.f.state !== "FALLING") continue;
-      drawSingleFruit(item.f, item.sx, item.sy, true, holeSX, holeSY, hole.radius);
-    }
-    ctx.restore();
-
-    for (let p = 0; p < popups.length; p++) {
-      const pop = popups[p];
-      const px = pop.x - camX + viewW * 0.5;
-      const py = pop.y - camY + viewH * 0.5;
-      const alpha = Math.min(1, pop.life / (pop.maxLife * 0.4));
-      ctx.save();
-      ctx.globalAlpha = Math.max(0, alpha);
-      ctx.font = "900 24px -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.textAlign = "center";
-      ctx.lineWidth = 5;
-      ctx.strokeStyle = "#182032";
-      ctx.strokeText(pop.text, px, py);
-      ctx.fillStyle = "#ffffff";
-      ctx.fillText(pop.text, px, py);
-      ctx.restore();
-    }
-  }
-
-  function drawSingleFruit(f, sx, sy, isFalling, holeSX, holeSY, holeR) {
-    const def = FRUIT_TYPES[f.type];
-    const r = def.radius * f.scale;
-    const h = def.height * f.scale;
-    const elevatedY = sy - f.z;
-
-    if (!isFalling) {
-      ctx.fillStyle = "rgba(38, 28, 12, 0.24)";
-      ctx.beginPath();
-      ctx.ellipse(sx + f.tilt * 10, sy + 5, r * 0.96, r * 0.52, 0, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    ctx.save();
-    ctx.translate(sx, elevatedY);
-
-    if (f.tilt > 0.01) {
-      const angle = Math.atan2(f.tiltDirY, f.tiltDirX);
-      ctx.rotate(angle);
-      ctx.scale(1 + f.tilt * 0.28, Math.max(0.45, 1 - f.tilt * 0.35));
-      ctx.rotate(-angle);
-    }
-
-    ctx.fillStyle = def.rim;
-    ctx.beginPath();
-    ctx.ellipse(0, h * 0.35, r, r * 0.58, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.fillStyle = def.fill;
-    drawRoundRectPath(ctx, -r, -r * 0.45, r * 2, r * 0.9 + h * 0.35, r * 0.55);
-    ctx.fill();
-    ctx.lineWidth = 3.5;
-    ctx.strokeStyle = "#1d2436";
-    ctx.stroke();
-
-    const topY = -h * 0.28;
-    ctx.fillStyle = def.inner;
-    ctx.beginPath();
-    ctx.ellipse(0, topY, r * 0.94, r * 0.54, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.lineWidth = 3;
-    ctx.strokeStyle = "#1d2436";
-    ctx.stroke();
-
-    if (f.type === "kiwi") {
-      ctx.fillStyle = def.core;
-      ctx.beginPath();
-      ctx.ellipse(0, topY, r * 0.36, r * 0.21, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = "#1d2436";
-      const seeds = 14;
-      for (let s = 0; s < seeds; s++) {
-        const a = (s / seeds) * Math.PI * 2;
-        const seedX = Math.cos(a) * r * 0.56;
-        const seedY = topY + Math.sin(a) * r * 0.32;
-        ctx.beginPath();
-        ctx.arc(seedX, seedY, 1.8, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    } else if (f.type === "roll") {
-      ctx.strokeStyle = def.core;
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.ellipse(0, topY, r * 0.52, r * 0.28, 0, 0, Math.PI * 2);
-      ctx.stroke();
-    } else {
-      ctx.fillStyle = "rgba(255, 255, 255, 0.45)";
-      ctx.beginPath();
-      ctx.ellipse(-r * 0.28, topY - r * 0.1, r * 0.25, r * 0.12, -0.35, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    ctx.restore();
-
-    if (isFalling && holeR > 0) {
-      const distToCenter = Math.hypot(sx - holeSX, sy - holeSY);
-      if (distToCenter < holeR * 0.35) {
-        ctx.fillStyle = "rgba(4, 14, 24, 0.35)";
-        ctx.beginPath();
-        ctx.arc(sx, sy, r * 0.85, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-  }
-
-  function drawBlackHole(x, y) {
-    const r = hole.radius;
-
-    ctx.fillStyle = "#121722";
-    ctx.beginPath();
-    ctx.arc(x, y, r + 9, 0, Math.PI * 2);
-    ctx.fill();
-
-    const rimGrad = ctx.createLinearGradient(x - r, y - r, x + r, y + r);
-    rimGrad.addColorStop(0, "#eef3f8");
-    rimGrad.addColorStop(0.5, "#b7c2d0");
-    rimGrad.addColorStop(1, "#7b8798");
-    ctx.fillStyle = rimGrad;
-    ctx.beginPath();
-    ctx.arc(x, y, r + 4, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.lineWidth = 3;
-    ctx.strokeStyle = "#121722";
-    ctx.stroke();
-
-    const pitGrad = ctx.createRadialGradient(x, y - r * 0.15, r * 0.1, x, y, r * 0.88);
-    pitGrad.addColorStop(0, "#071a26");
-    pitGrad.addColorStop(0.7, "#0c2738");
-    pitGrad.addColorStop(1, "#05111a");
-    ctx.fillStyle = pitGrad;
-    ctx.beginPath();
-    ctx.arc(x, y, r * 0.88, 0, Math.PI * 2);
-    ctx.fill();
-
-    const progressRatio = Math.max(0.08, Math.min(1, hole.xp / Math.max(1, hole.xpToNext)));
-    const startAngle = Math.PI * 0.62;
-    const sweepAngle = Math.PI * 1.15 * progressRatio;
-    const endAngle = startAngle + sweepAngle;
-    const arcRadius = r + 15;
-
-    ctx.save();
-    ctx.lineCap = "round";
-    ctx.strokeStyle = "#121722";
-    ctx.lineWidth = 18;
-    ctx.beginPath();
-    ctx.arc(x, y, arcRadius, startAngle, endAngle);
-    ctx.stroke();
-
-    const arcGrad = ctx.createLinearGradient(x - arcRadius, y + arcRadius, x + arcRadius, y - arcRadius);
-    arcGrad.addColorStop(0, "#ff7b00");
-    arcGrad.addColorStop(0.65, "#ffae00");
-    arcGrad.addColorStop(1, "#ffe600");
-    ctx.strokeStyle = arcGrad;
-    ctx.lineWidth = 11;
-    ctx.beginPath();
-    ctx.arc(x, y, arcRadius, startAngle, endAngle);
-    ctx.stroke();
-    ctx.restore();
-
-    const labelY = y + r + 34;
-    ctx.save();
-    ctx.font = "900 18px -apple-system, BlinkMacSystemFont, sans-serif";
-    ctx.textAlign = "center";
-    ctx.lineWidth = 4.5;
-    ctx.strokeStyle = "#121722";
-    ctx.strokeText("Boyut " + hole.sizeLevel, x, labelY);
-    ctx.fillStyle = "#ffffff";
-    ctx.fillText("Boyut " + hole.sizeLevel, x, labelY);
-    ctx.restore();
-  }
-
-  function drawHud() {
-    const safeTop = Math.max(14, (window.visualViewport ? window.visualViewport.offsetTop : 0) + 14);
-
-    const timerW = 126;
-    const timerH = 44;
-    const timerX = viewW * 0.5 - timerW * 0.5;
-    const timerY = safeTop;
-
-    ctx.fillStyle = "#4d239a";
-    drawRoundRectPath(ctx, timerX, timerY, timerW, timerH, 14);
-    ctx.fill();
-    ctx.lineWidth = 3.5;
-    ctx.strokeStyle = "#1c1333";
-    ctx.stroke();
-
-    ctx.font = "900 22px -apple-system, BlinkMacSystemFont, sans-serif";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillStyle = "#ffffff";
-    ctx.fillText(formatTime(timeLeft), viewW * 0.5, timerY + timerH * 0.5 + 1);
-
-    const barW = 116;
-    const barH = 10;
-    const barX = viewW * 0.5 - barW * 0.5;
-    const barY = timerY + timerH + 6;
-    const completion = Math.max(0, Math.min(1, eatenCount / Math.max(1, totalTarget)));
-
-    ctx.fillStyle = "#2b164d";
-    drawRoundRectPath(ctx, barX, barY, barW, barH, 5);
-    ctx.fill();
-
-    if (completion > 0) {
-      ctx.fillStyle = "#5ad823";
-      drawRoundRectPath(ctx, barX + 1.5, barY + 1.5, Math.max(6, (barW - 3) * completion), barH - 3, 4);
-      ctx.fill();
-    }
-
-    const avatarR = 34;
-    const avatarX = 16 + avatarR;
-    const avatarY = safeTop + avatarR;
-
-    ctx.fillStyle = "#1a2030";
-    ctx.beginPath();
-    ctx.arc(avatarX, avatarY, avatarR + 4, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.fillStyle = "#ffffff";
-    ctx.beginPath();
-    ctx.arc(avatarX, avatarY, avatarR + 1, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(avatarX, avatarY, avatarR - 2, 0, Math.PI * 2);
-    ctx.clip();
-
-    ctx.fillStyle = "#2e8bf5";
-    ctx.fillRect(avatarX - avatarR, avatarY - avatarR, avatarR * 2, avatarR * 2);
-    ctx.fillStyle = "#f48fb1";
-    drawRoundRectPath(ctx, avatarX - 24, avatarY - 11, 48, 17, 8);
-    ctx.fill();
-    ctx.fillStyle = "#ffffff";
-    ctx.beginPath();
-    ctx.arc(avatarX - 10, avatarY - 2, 6.5, 0, Math.PI * 2);
-    ctx.arc(avatarX + 10, avatarY - 2, 6.5, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = "#162033";
-    ctx.beginPath();
-    ctx.arc(avatarX - 10, avatarY - 2, 3, 0, Math.PI * 2);
-    ctx.arc(avatarX + 10, avatarY - 2, 3, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-
-    const boxW = 54;
-    const boxH = 74;
-    const startBoxX = avatarX + avatarR + 12;
-    for (let idx = 0; idx < targetOrder.length; idx++) {
-      const fKey = targetOrder[idx];
-      const fDef = FRUIT_TYPES[fKey];
-      const bx = startBoxX + idx * (boxW + 8);
-      const by = safeTop;
-
-      ctx.fillStyle = "#5627ad";
-      drawRoundRectPath(ctx, bx, by, boxW, boxH, 14);
-      ctx.fill();
-      ctx.lineWidth = 3.5;
-      ctx.strokeStyle = "#1c1333";
-      ctx.stroke();
-
-      ctx.fillStyle = fDef.fill;
-      ctx.beginPath();
-      ctx.ellipse(bx + boxW * 0.5, by + 25, 16, 10, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.lineWidth = 2.5;
-      ctx.strokeStyle = "#1c1333";
-      ctx.stroke();
-
-      const remCount = Math.max(0, targets[fKey] || 0);
-      ctx.font = "900 18px -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.textAlign = "center";
-      ctx.lineWidth = 4;
-      ctx.strokeStyle = "#1c1333";
-      ctx.strokeText(String(remCount), bx + boxW * 0.5, by + 56);
-      ctx.fillStyle = "#ffffff";
-      ctx.fillText(String(remCount), bx + boxW * 0.5, by + 56);
-    }
-
-    if (joystick.active) {
-      ctx.save();
-      ctx.fillStyle = "rgba(116, 227, 43, 0.28)";
-      ctx.beginPath();
-      ctx.arc(joystick.originX, joystick.originY, 54, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.lineWidth = 2.5;
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.65)";
-      ctx.stroke();
-
-      const rawDx = joystick.curX - joystick.originX;
-      const rawDy = joystick.curY - joystick.originY;
-      const dist = Math.hypot(rawDx, rawDy);
-      const clamped = Math.min(44, dist);
-      const ang = Math.atan2(rawDy, rawDx);
-      const knobX = joystick.originX + Math.cos(ang) * clamped;
-      const knobY = joystick.originY + Math.sin(ang) * clamped;
-
-      ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
-      ctx.beginPath();
-      ctx.arc(knobX, knobY, 20, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-    }
-
-    const cp = hudButtons.cupcake;
-    ctx.fillStyle = "#4b7bec";
-    drawRoundRectPath(ctx, cp.x - cp.r, cp.y - cp.r, cp.r * 2, cp.r * 2, 18);
-    ctx.fill();
-    ctx.lineWidth = 3.5;
-    ctx.strokeStyle = "#1a2234";
-    ctx.stroke();
-
-    ctx.fillStyle = "#f78fb3";
-    ctx.beginPath();
-    ctx.arc(cp.x, cp.y - 4, 15, Math.PI, 0);
-    ctx.fill();
-    ctx.fillStyle = "#e58e26";
-    ctx.beginPath();
-    ctx.moveTo(cp.x - 13, cp.y - 2);
-    ctx.lineTo(cp.x + 13, cp.y - 2);
-    ctx.lineTo(cp.x + 9, cp.y + 16);
-    ctx.lineTo(cp.x - 9, cp.y + 16);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.fillStyle = "#eb2f06";
-    ctx.beginPath();
-    ctx.arc(cp.x + cp.r - 6, cp.y + cp.r - 6, 13, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.lineWidth = 2.5;
-    ctx.strokeStyle = "#ffffff";
-    ctx.stroke();
-
-    ctx.font = "900 14px -apple-system, BlinkMacSystemFont, sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillStyle = "#ffffff";
-    ctx.fillText(String(cupcakes), cp.x + cp.r - 6, cp.y + cp.r - 5);
-
-    const pb = hudButtons.pause;
-    ctx.fillStyle = "#6c3ce9";
-    ctx.beginPath();
-    ctx.arc(pb.x, pb.y, pb.r, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.lineWidth = 3.5;
-    ctx.strokeStyle = "#1c1333";
-    ctx.stroke();
-
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(pb.x - 8, pb.y - 10, 5.5, 20);
-    ctx.fillRect(pb.x + 2.5, pb.y - 10, 5.5, 20);
-  }
-
-  function render() {
-    const camX = hole.x;
-    const camY = hole.y - 40;
-    drawArenaAndFruits(camX, camY);
-    drawHud();
-  }
-
-  function loop(now) {
-    rafId = requestAnimationFrame(loop);
-    const dt = Math.min(0.05, Math.max(0.001, (now - lastFrameTime) / 1000));
-    lastFrameTime = now;
-    update(dt);
-    render();
-  }
-
-  function handlePlayPress() {
-    startGame(1);
-  }
-
-  if (playBtn) {
-    playBtn.addEventListener("click", handlePlayPress);
-    playBtn.addEventListener("pointerup", handlePlayPress);
-  }
-
-  window.addEventListener("hashchange", function () {
-    if (window.location.hash === "#oyun-basladi" && gameState === "SPLASH") {
-      startGame(1);
-    }
-  });
-
-  if (window.location.hash === "#oyun-basladi") {
-    startGame(1);
-  }
-
-  if (nextLevelBtn) {
-    nextLevelBtn.addEventListener("click", function (e) {
-      if (e) e.preventDefault();
-      const nextNum = currentLevel < TOTAL_LEVELS ? currentLevel + 1 : 1;
-      startGame(nextNum);
-    });
-  }
-
-  window.addEventListener("resize", resizeCanvas, { passive: true });
-  window.addEventListener("orientationchange", function () {
-    setTimeout(resizeCanvas, 120);
-  }, { passive: true });
-  if (window.visualViewport) {
-    window.visualViewport.addEventListener("resize", resizeCanvas, { passive: true });
-  }
-
-  window.addEventListener("keydown", function (e) {
-    keys[e.code] = true;
-    if (gameState === "SPLASH" && (e.code === "Enter" || e.code === "Space")) {
-      e.preventDefault();
-      startGame(1);
-    } else if (gameState === "PLAYING" && e.code === "Space") {
-      e.preventDefault();
-      triggerCupcake();
-    }
-  });
-
-  window.addEventListener("keyup", function (e) {
-    keys[e.code] = false;
-  });
-
-  canvas.addEventListener("pointerdown", function (e) {
-    if (gameState !== "PLAYING") return;
-    const rect = canvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-
-    if (Math.hypot(x - hudButtons.pause.x, y - hudButtons.pause.y) <= hudButtons.pause.r + 8) {
-      gameState = "PAUSED";
-      return;
-    }
-
-    if (Math.hypot(x - hudButtons.cupcake.x, y - hudButtons.cupcake.y) <= hudButtons.cupcake.r + 8) {
-      triggerCupcake();
-      return;
-    }
-
-    if (movePointerId === null) {
-      movePointerId = e.pointerId;
-      joystick.active = true;
-      joystick.originX = x;
-      joystick.originY = y;
-      joystick.curX = x;
-      joystick.curY = y;
-      try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
-    }
-  });
-
-  canvas.addEventListener("pointermove", function (e) {
-    if (e.pointerId !== movePointerId || !joystick.active) return;
-    const rect = canvas.getBoundingClientRect();
-    joystick.curX = e.clientX - rect.left;
-    joystick.curY = e.clientY - rect.top;
-  });
-
-  function endPointer(e) {
-    if (e.pointerId === movePointerId) {
-      movePointerId = null;
-      joystick.active = false;
-      joystick.curX = joystick.originX;
-      joystick.curY = joystick.originY;
-    }
-  }
-
-  canvas.addEventListener("pointerup", endPointer);
-  canvas.addEventListener("pointercancel", endPointer);
-
-  canvas.addEventListener("click", function () {
-    if (gameState === "PAUSED") {
-      gameState = "PLAYING";
-      lastFrameTime = performance.now();
-    }
-  });
-
-  resizeCanvas();
-  buildLevel(1);
-  render();
-  rafId = requestAnimationFrame(loop);
-})();
-</script>
-</body>
-</html>
+          f.state
